@@ -1,0 +1,39 @@
+<app-sidebar-template>
+  <ng-container sidebar>
+    <app-sidebar-card [routerLink]="['/releases']">
+      <ng-container card-title>
+        Browse Releases
+      </ng-container>
+    </app-sidebar-card>
+    <app-sidebar-card [routerLink]="['/genres']">
+      <ng-container card-title>
+        Browse Genres
+      </ng-container>
+    </app-sidebar-card>
+    <app-sidebar-card [routerLink]="['/manufacturers']">
+      <ng-container card-title>
+        Browse Manufacturers
+      </ng-container>
+    </app-sidebar-card>
+    <app-sidebar-card [routerLink]="['/card-sizes']">
+      <ng-container card-title>
+        Browse Card-Sizes
+      </ng-container>
+    </app-sidebar-card>
+  </ng-container>
+  <ng-container main>
+    <p>Contact TradingCards.wiki</p>
+    <form [formGroup]="contactFormGroup" (ngSubmit) = "onSubmit()">
+      <mat-form-field id="name">
+        <input matInput [formControl]="contactFormGroup.controls.name" placeholder="Name" />
+      </mat-form-field>
+      <mat-form-field id="emailAddress">
+        <input matInput [formControl]="contactFormGroup.controls.emailAddress" placeholder="Email Address" />
+      </mat-form-field>
+      <mat-form-field id="comments">
+        <textarea matInput rows="5" [formControl]="contactFormGroup.controls.comments" placeholder="Comments"></textarea>
+      </mat-form-field>
+      <button type="submit">Send</button>
+    </form>
+  </ng-container>
+</app-sidebar-template>

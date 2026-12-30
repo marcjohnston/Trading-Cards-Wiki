@@ -1,0 +1,21 @@
+.hide {
+  display: none;
+}
+
+table {
+  width: 100%;
+
+  & [mat-cell] {
+    vertical-align: top;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .highlight {
+    background-color: yellow;
+  }
+
+  [mat-row]:hover {
+    background-color: yellow;
+  }
+}

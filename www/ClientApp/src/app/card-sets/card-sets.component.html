@@ -1,0 +1,32 @@
+<div id="container">
+  <span id="sidebar">
+    <span (click)="onNewClick()" id="new-button">new</span>
+    sidebar
+  </span>
+  <span id="main">
+    <table mat-table [dataSource]="cardSetSummaries">
+      <ng-container matColumnDef="image">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let cardSet"></td>
+      </ng-container>
+      <ng-container matColumnDef="numberOfCards">
+        <th mat-header-cell *matHeaderCellDef>Number of Cards</th>
+        <td mat-cell *matCellDef="let cardSet">{{cardSet.numberOfCards}}</td>
+      </ng-container>
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>Title</th>
+        <td mat-cell *matCellDef="let cardSet">{{cardSet.title}}</td>
+      </ng-container>
+      <ng-container matColumnDef="numbering">
+        <th mat-header-cell *matHeaderCellDef>Numbering</th>
+        <td mat-cell *matCellDef="let cardSet">{{cardSet.numbering}}</td>
+      </ng-container>
+      <ng-container matColumnDef="size">
+        <th mat-header-cell *matHeaderCellDef>Size</th>
+        <td mat-cell *matCellDef="let cardSet">{{cardSet.width}}x{{cardSet.height}}</td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let cardSet; columns: displayedColumns;" (click)="onRowClick(cardSet.id)"></tr>
+    </table>
+  </span>
+</div>

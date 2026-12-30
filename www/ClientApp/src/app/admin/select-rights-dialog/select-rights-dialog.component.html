@@ -1,0 +1,39 @@
+<div id="container">
+  <div id="title-bar" cdkDrag cdkDragRootElement=".cdk-overlay-pane">
+    <img class="icon" src="/assets/material-icons/zoom_out_map-24px.svg" cdkDragHandle />
+    <span>
+      Add/Remove Rights
+    </span>
+    <span></span>
+  </div>
+  <form (ngSubmit)="onSubmit()">
+    <div id="table-container">
+      <table mat-table [dataSource]="rights">
+        <ng-container matColumnDef="selected">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let right">
+            <mat-checkbox [(ngModel)]="right.selected" [ngModelOptions]="{standalone: true}"></mat-checkbox>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>
+            Name
+          </th>
+          <td mat-cell *matCellDef="let right" (click)="onRowClick(right)">{{right.name}}</td>
+        </ng-container>
+        <ng-container matColumnDef="description">
+          <th mat-header-cell *matHeaderCellDef>
+            Description
+          </th>
+          <td mat-cell *matCellDef="let right" (click)="onRowClick(right)">{{right.description}}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let right; columns: displayedColumns"></tr>
+      </table>
+    </div>
+    <div id="buttons-div">
+      <button mat-button type="submit" id="save-button">Update</button>
+      <button mat-button type="button" id="cancel-button" (click)="onCancelClick()">Cancel</button>
+    </div>
+  </form>
+</div>

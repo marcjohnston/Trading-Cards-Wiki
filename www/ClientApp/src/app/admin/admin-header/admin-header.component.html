@@ -1,0 +1,69 @@
+<mat-list>
+  <ng-container *ngIf="userHasRight('GetSessions')">
+    <app-sidebar-card [routerLink]="['/sessions']">
+      <ng-container card-title>
+        Sessions
+      </ng-container>
+    </app-sidebar-card>
+  </ng-container>
+  <app-sidebar-card [routerLink]="['/monitors']">
+    <ng-container card-title>
+      Monitors
+    </ng-container>
+  </app-sidebar-card>
+  <app-sidebar-card [routerLink]="['/email-test']">
+    <ng-container card-title>
+      Email Test
+    </ng-container>
+  </app-sidebar-card>
+  <app-sidebar-card [routerLink]="['/accounts']">
+    <ng-container card-title>
+      Accounts
+    </ng-container>
+  </app-sidebar-card>
+  <app-sidebar-card [routerLink]="['/roles']">
+    <ng-container card-title>
+      Roles
+    </ng-container>
+  </app-sidebar-card>
+  <app-sidebar-card [routerLink]="['/rights']">
+    <ng-container card-title>
+      Rights
+    </ng-container>
+  </app-sidebar-card>
+  <app-sidebar-card [routerLink]="['/settings']">
+    <ng-container card-title>
+      Settings
+    </ng-container>
+  </app-sidebar-card>
+  <app-sidebar-card [routerLink]="['/status']">
+    <ng-container card-title>
+      Status
+    </ng-container>
+  </app-sidebar-card>
+  <app-sidebar-card [routerLink]="['/flip-test']">
+    <ng-container card-title>
+      Flip Test
+    </ng-container>
+  </app-sidebar-card>
+  <app-sidebar-card [routerLink]="['/jwt']">
+    <ng-container card-title>
+      Json Web Token
+    </ng-container>
+  </app-sidebar-card>
+  <app-sidebar-card (click)="onSwaggerClick()">
+    <ng-container card-title>
+      Swagger
+    </ng-container>
+  </app-sidebar-card>
+  <app-sidebar-card (click)="onSwaggerJsonClick()">
+    <ng-container card-title>
+      Swagger Json v1
+    </ng-container>
+  </app-sidebar-card>
+  <app-sidebar-card [routerLink]="['/api']">
+    <ng-container card-title>
+      API
+    </ng-container>
+  </app-sidebar-card>
+</mat-list>

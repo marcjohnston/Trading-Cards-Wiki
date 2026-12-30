@@ -1,0 +1,144 @@
+::ng-deep .mat-select-panel-class { // view encapsulation piercing and top level required
+  margin: 35px 15px; // We need to move the drop-down panel down and to the left a bit for it to look right.
+}
+
+::ng-deep .mat-tab-body-content { // we need to modify the body of the tabs because the checklist has a scroll bar
+  overflow-y: hidden !important; // The setting is getting overridden ... we need !important.
+}
+
+.release-card div {
+  background-color: #DDDDDD;
+  font-size: 0.7rem; // The release-card has three lines that we want to squeeze into the space available.
+}
+
+form {
+  display: flex; // Use flex to render the form-fields.
+  flex-wrap: wrap; // The form-fields will wrap based on their widths.
+  justify-content: space-between; // Space the form-fields out so that they consume the entire width.
+
+  & #comments {
+    width: 100%; // The comments textarea will have a full 100% width.
+  }
+}
+
+.card-set-table {
+  width: 100%; // The card-sets table will span the full width.
+
+  & [mat-row]:hover {
+    background-color: yellow;
+    cursor: pointer;
+  }
+}
+
+.check-list-table { // These are the tables for the checklists for each cardset
+  width: 100%;
+
+  & .even-row {
+    background-color: #f3f3f3; // This is the lightest of the gray for cards.
+  }
+
+  & .checkbox, & .title, & .grade {
+    text-align: left; // Align the checkbox column
+    width: 0px;
+    padding-right: 1rem;
+    white-space: nowrap;
+  }
+
+  & .quantity, & .cost, & .purchase-date, & .value, & .value-as-of, & .total {
+    text-align: right;
+    padding-right: 1rem; // We want this padding on total too so that the total isn't flush to the page edge
+  }
+
+  & .buttons {
+    width: 0px;
+  }
+
+  & .quantity {
+    width: 5rem; // Enough width for 5 characters.
+  }
+
+  & .card-lot .quantity:hover, & .card-parallel-lot .quantity:hover, .lot-name:hover, .grade:hover, .cost:hover, .value:hover {
+    border: 1px solid black;
+    border-radius: 4px;
+  }
+
+  & button {
+      width: 24px;
+      height: 21px;
+  }
+  & thead {
+    & .card-set-row { // Header row styling
+      background-color: #b3b3b3; // This is the darkest of the gray for the column headers.
+
+      & th { // All headers
+        font-weight: bold;
+        padding-top: 0.2rem;
+        padding-bottom: 0.2rem;
+      }
+
+      & .checkbox {
+          width: 0%; // Make the checkbox column no larger than the width of the checkbox.
+      }
+
+      & .grade {
+          width: 20%;
+      }
+    }
+  }
+
+  & tbody { // Body styling
+    & .card-set { // Cardset row styling
+      background-color: #d3d3d3; // This is a middle darkess for card-set.
+
+      & .checkbox {
+        padding-left: 0px; // 1st level indent
+      }
+
+      & .title {
+        font-weight: bold;
+        padding-left: 0.5rem;
+      }
+    }
+
+    & .card { // Card and default lot row styling
+      & .checkbox {
+        padding-left: 20px; // 2nd level indent
+      }
+
+      & .title {
+        padding-left: 0.5rem;
+      }
+    }
+
+    & .card-lot { // Card lot styling
+      & .checkbox {
+        padding-left: 60px; // 4th level indent
+      }
+
+      & .title {
+        padding-left: 0.5rem;
+      }
+    }
+
+    & .card-parallel {
+      & .checkbox {
+        padding-left: 40px; // 3rd level indent
+      }
+
+      & .title {
+        padding-left: 0.5rem;
+      }
+    }
+
+    & .card-parallel-lot {
+      & .checkbox {
+        padding-left: 60px; // 4th level indent
+      }
+
+      & .title {
+        padding-left: 0.5rem;
+      }
+    }
+  }
+}
+

@@ -1,0 +1,33 @@
+form {
+  display: flex;
+  flex-direction: column; // Vertical alignment to place buttons at bottom.
+  height: 100%; // Needs to be the full height of the parent container.
+
+  & #title-bar {
+    background-color: lightgray;
+    height: 24px; // The title bar drag icon will be 24 pixels ... make the entire title this size.
+    display: flex; // Use flex to render the drag handle and the title.
+    justify-content: space-between; // We use the extra empty span and this justification to get the title centered.
+    align-items: center; // Vertically align the items to the center.
+  }
+
+  & #main-content {
+    display: flex;
+    flex-wrap: wrap;
+
+    & mat-form-field {
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+  }
+
+  & #buttons-bar {
+    display: flex;
+    flex-grow: 1; // The buttons bar needs to fill the remaining height, so that the buttons are flush to the bottom.
+    align-self: flex-end; // Buttons aligned to the right.
+    align-items: flex-end; // Buttons aligned to the bottom.
+    & span {
+      flex-grow: 1; // The span needs to fill the remaining width, so that the ok and cancel buttons are flush to the right.
+    }
+  }
+}

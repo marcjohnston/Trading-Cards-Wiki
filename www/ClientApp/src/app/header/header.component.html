@@ -1,0 +1,15 @@
+<header>
+  <img src="/assets/material-icons/menu-24px.svg" (click)="toggleSidebar()" />
+  <span></span>
+  <ng-container *ngIf="isAuthenticated">
+    <button [routerLink]="['/profile']">Hello {{userDetails.username}}</button>
+    <button [routerLink]="['/logout']">Logout</button>
+  </ng-container>
+  <ng-container *ngIf="isAdmin">
+    <button [routerLink]="['/dashboard']">Dashboard</button>
+  </ng-container>
+  <ng-container *ngIf="!isAuthenticated">
+    <button [routerLink]="['/register']">Register</button>
+    <button [routerLink]="['/login']">Login</button>
+  </ng-container>
+</header>

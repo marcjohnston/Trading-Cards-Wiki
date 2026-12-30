@@ -1,0 +1,21 @@
+<app-sidebar-template>
+  <ng-container sidebar>
+    <app-admin-header></app-admin-header>
+    <hr />
+    <app-sidebar-card (click)="onSendClick()">
+      <ng-container card-title>
+        Send
+      </ng-container>
+    </app-sidebar-card>
+  </ng-container>
+  <ng-container main>
+    <form [formGroup]="formGroup">
+      <mat-form-field id="email-address">
+        <input matInput
+               formControlName="emailAddress"
+               placeholder="Email Address" />
+      </mat-form-field>
+      <p>{{message}}</p>
+    </form>
+  </ng-container>
+</app-sidebar-template>

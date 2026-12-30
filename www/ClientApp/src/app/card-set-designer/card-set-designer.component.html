@@ -1,0 +1,658 @@
+<app-sidebar-template (dragover)="allowDragOver($event)" (drop)="screenDropOfBitmaps($event)">
+  <div sidebar>
+    <ng-container *ngIf="isLoaded">
+      <app-sidebar-card dropdown="always">
+        <div card-title>
+          Settings
+        </div>
+        <div card-content>
+          <mat-form-field>
+            <mat-select placeholder="Genres" multiple>
+              <mat-option *ngFor="let genre of genres" [value]="genre.id">
+                {{genre.title}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field>
+            <div style="display: flex">
+              <input matInput
+                     [formControl]="parallelOf"
+                     placeholder="Parallel of" />
+              <button>Choose</button>
+            </div>
+          </mat-form-field>
+          <mat-form-field>
+            <input matInput
+                   [formControl]="numberOfCards"
+                   placeholder="Number of Cards" />
+          </mat-form-field>
+          <mat-form-field>
+            <input matInput
+                   [formControl]="numbering"
+                   placeholder="Numbering" />
+          </mat-form-field>
+          <mat-form-field>
+            <input matInput
+                   [formControl]="edgeColor"
+                   placeholder="Edge Color" />
+          </mat-form-field>
+          <mat-form-field>
+            <input matInput
+                   type="number"
+                   [formControl]="thicknessInPoints"
+                   placeholder="Card thickess (in points)" />
+          </mat-form-field>
+        </div>
+      </app-sidebar-card>
+      <app-sidebar-card (click)="onSaveClick()">
+        <div card-title>
+          Save
+        </div>
+      </app-sidebar-card>
+      <app-sidebar-card (click)="onSaveAndCloseClick()">
+        <div card-title>
+          Save and close
+        </div>
+      </app-sidebar-card>
+      <app-sidebar-card (click)="onCancelClick()">
+        <div card-title>
+          Close without saving
+        </div>
+      </app-sidebar-card>
+      <app-sidebar-card dropdown="auto">
+        <div card-title title="Sort all of the images by their filename in ascending order, then place all of the images onto the cards, in order using a specific sequence.">
+          Image Sorting
+        </div>
+        <div card-content>
+          <div class="image-sort-button-div">
+            <button [ngClass]="{'sort-order-selected': sortOrder === 0}"
+                    (click)="resortImagesClicked(0)">
+              <img src="./assets/image-sorting/first-to-last-front-then-back.png" />
+            </button>
+            <span>
+              First to last, front then back
+            </span>
+            <div>
+              <div class="tooltip">
+                <img src="./assets/material-icons/info-24px.svg" />
+                <span class="tooltip-text">Images are placed on the front of the first card then the back of the first card; repeating this sequence for the second card and so on.</span>
+              </div>
+            </div>
+          </div>
+          <div class="image-sort-button-div">
+            <button [ngClass]="{'sort-order-selected': sortOrder === 1}"
+                    (click)="resortImagesClicked(1)">
+              <img src="./assets/image-sorting/first-to-last-back-then-front.png" />
+            </button>
+            <span>
+              First to last, back then front
+            </span>
+            <div>
+              <div class="tooltip">
+                <img src="./assets/material-icons/info-24px.svg" />
+                <span class="tooltip-text">Images are placed on the back of the first card then the front of the first card; repeating this sequence for the second card and so on.</span>
+              </div>
+            </div>
+          </div>
+          <div class="image-sort-button-div">
+            <button [ngClass]="{'sort-order-selected': sortOrder === 2}"
+                    (click)="resortImagesClicked(2)">
+              <img src="./assets/image-sorting/last-to-first-front-then-back.png" />
+            </button>
+            <span>
+              Last to first, front then back
+            </span>
+            <div>
+              <div class="tooltip">
+                <img src="./assets/material-icons/info-24px.svg" />
+                <span class="tooltip-text">Images are placed on the front of the last card then the back of the last card; repeating this sequence for the second last card and so on.</span>
+              </div>
+            </div>
+          </div>
+          <div class="image-sort-button-div">
+            <button [ngClass]="{'sort-order-selected': sortOrder === 3}"
+                    (click)="resortImagesClicked(3)">
+              <img src="./assets/image-sorting/last-to-first-back-then-front.png" />
+            </button>
+            <span>
+              Last to first, back then front
+            </span>
+            <div>
+              <div class="tooltip">
+                <img src="./assets/material-icons/info-24px.svg" />
+                <span class="tooltip-text">Images are placed on the back of the last card then the front of the last card; repeating this sequence for the second last card and so on.</span>
+              </div>
+            </div>
+          </div>
+          <div class="image-sort-button-div">
+            <button [ngClass]="{'sort-order-selected': sortOrder === 4}"
+                    (click)="resortImagesClicked(4)">
+              <img src="./assets/image-sorting/fronts-then-backs-first-to-last.png" />
+            </button>
+            <span>
+              Fronts then backs, first to last
+            </span>
+            <div>
+              <div class="tooltip">
+                <img src="./assets/material-icons/info-24px.svg" />
+                <span class="tooltip-text">Images are placed on the front of the first card then the front of the second card; repeating this sequence for all of the fronts, then the back of the first card and so on.</span>
+              </div>
+            </div>
+          </div>
+          <div class="image-sort-button-div">
+            <button [ngClass]="{'sort-order-selected': sortOrder === 5}"
+                    (click)="resortImagesClicked(5)">
+              <img src="./assets/image-sorting/fronts-then-backs-last-to-first.png" />
+            </button>
+            <span>
+              Fronts then backs, last to first
+            </span>
+            <div>
+              <div class="tooltip">
+                <img src="./assets/material-icons/info-24px.svg" />
+                <span class="tooltip-text">Images are placed on the front of the last card then the front of the second last card; repeating this sequence for all of the fronts, then the back of the last card and so on.</span>
+              </div>
+            </div>
+          </div>
+          <div class="image-sort-button-div">
+            <button [ngClass]="{'sort-order-selected': sortOrder === 6}"
+                    (click)="resortImagesClicked(6)">
+              <img src="./assets/image-sorting/backs-then-fronts-first-to-last.png" />
+            </button>
+            <span>
+              Backs then fronts, first to last
+            </span>
+            <div>
+              <div class="tooltip">
+                <img src="./assets/material-icons/info-24px.svg" />
+                <span class="tooltip-text">Images are placed on the back of the first card then the back of the second card; repeating this sequence for all of the backs, then the front of the first card and so on.</span>
+              </div>
+            </div>
+          </div>
+          <div class="image-sort-button-div">
+            <button [ngClass]="{'sort-order-selected': sortOrder === 7}"
+                    (click)="resortImagesClicked(7)">
+              <img src="./assets/image-sorting/backs-then-fronts-last-to-first.png" />
+            </button>
+            <span>
+              Backs then fronts, last to first
+            </span>
+            <div>
+              <div class="tooltip">
+                <img src="./assets/material-icons/info-24px.svg" />
+                <span class="tooltip-text">Images are placed on the back of the last card then the back of the second last card; repeating this sequence for all of the backs, then the front of the last card and so on.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </app-sidebar-card>
+      <app-sidebar-card dropdown="auto">
+        <div card-title>
+          Deskew Options
+        </div>
+        <div card-content>
+          <mat-form-field>
+            <input matInput
+                   [formControl]="borderContrastPercentage"
+                   placeholder="Deskew Border Contrast %" />
+          </mat-form-field>
+          <mat-slide-toggle [formControl]="autoTrim" title="Enable this option to perform additional trimming after an image deskew to remove all of the border.">
+            Auto-Trim
+          </mat-slide-toggle>
+        </div>
+      </app-sidebar-card>
+      <app-sidebar-card dropdown="auto">
+        <div card-title>
+          Import Card Titles
+        </div>
+        <div card-content>
+          <div import-description>
+            Automatically import card titles.  Specify one card title per line, with the card number first, separated by a space and the card title.  The card title will be updated automatically for each matching card number.
+          </div>
+          <input type="checkbox" #importNumbers /> Renumber cards.
+          <mat-form-field>
+            <textarea matInput
+                      rows="10"
+                      [formControl]="importTitles"
+                      placeholder="Card Titles">
+            </textarea>
+          </mat-form-field>
+          <button (click)="onImportTitlesClick()" class="mat-list-item-hover">Import</button>
+        </div>
+      </app-sidebar-card>
+      <app-sidebar-card dropdown="auto">
+        <div card-title>
+          <div id="task-panel-header">
+            <span>Tasks ({{taskQueue.isEnabled ? "enabled" : "disabled"}})</span>
+            <span>{{taskQueue.length}}</span>
+          </div>
+        </div>
+        <div card-content>
+          <button (click)="onTasksPauseAndResumeClick()" class="mat-list-item-hover">{{taskQueue.isEnabled ? "Pause" : "Resume"}}</button>
+          <ng-template ngFor [ngForOf]="taskQueue.items" let-task *ngIf="taskQueue.length > 0">
+            <div class="task-title">
+              {{task.title}}
+            </div>
+          </ng-template>
+        </div>
+      </app-sidebar-card>
+    </ng-container>
+  </div>
+  <div main>
+    <ng-container *ngIf="isLoaded">
+      <table id="card-set-table"
+             cellspacing="0"
+             cellpadding="0">
+        <colgroup width="20px"></colgroup>
+        <colgroup width="35px"></colgroup>
+        <colgroup width="170px"></colgroup>
+        <colgroup width="200px"></colgroup>
+        <ng-template ngFor [ngForOf]="frontFramesRange">
+          <colgroup width="{{widthInPixels + 2}}px"></colgroup>
+        </ng-template>
+        <ng-template ngFor [ngForOf]="backFramesRange">
+          <colgroup width="{{widthInPixels + 2}}px"></colgroup>
+        </ng-template>
+        <colgroup width="200px"></colgroup>
+        <colgroup width="15px"></colgroup>
+        <thead>
+          <tr>
+            <th id="title-cell" [attr.colspan]="5 -- numberOfFrontFrames -- numberOfBackFrames">
+              <mat-form-field>
+                <input matInput
+                       [formControl]="title"
+                       placeholder="Card-Set Title" />
+              </mat-form-field>
+            </th>
+            <th></th>
+            <th id="default-size-cell">
+              <mat-form-field>
+                <mat-select [formControl]="cardSizeId"
+                            (selectionChange)="onCardSizeChange()"
+                            placeholder="Default Size"
+                            panelClass="mat-select-panel-class">
+                  <ng-container *ngFor="let cardSize of cardSizes">
+                    <mat-option [value]="cardSize.id">
+                      {{cardSize.title}}
+                    </mat-option>
+                  </ng-container>
+                </mat-select>
+              </mat-form-field>
+            </th>
+          </tr>
+          <tr>
+            <th colspan="2" rowspan="2" class="index-column bordered-cell">
+              #
+            </th>
+            <th class="bordered-cell">
+              Number
+            </th>
+            <th rowspan="2" class="bordered-cell">
+              Title
+            </th>
+            <ng-container *ngIf="numberOfFrontFrames > 0">
+              <th [attr.colspan]="numberOfFrontFrames" class="bordered-cell">
+                Front
+              </th>
+            </ng-container>
+            <ng-container *ngIf="numberOfBackFrames > 0">
+              <th [attr.colspan]="numberOfBackFrames" class="bordered-cell">
+                Back
+              </th>
+            </ng-container>
+            <th rowspan="2" class="bordered-cell">
+              Notes
+            </th>
+            <th rowspan="2">&nbsp;</th>
+            <th class="orphaned-images-title-header-cell bordered-cell">
+              Attached Images
+            </th>
+          </tr>
+          <tr class="bordered-row">
+            <th class="bordered-cell">
+              <div id="auto-number-column-header-div">
+                <mat-slide-toggle id="auto-number-slide-toggle"
+                                  title="Enable the auto number feature by toggling this on.  All of the cards will be automatically numbered based on their index position."
+                                  (change)="onAutoNumberChange()"
+                                  [formControl]="autoNumber">
+                  {{autoNumber.value ? 'Auto' : 'Manual'}}
+                </mat-slide-toggle>
+                <input id="auto-number-format-input"
+                       type="text"
+                       title="Specify the format for auto numbering.  Use the pound symbol # to insert the card index automatically."
+                       [formControl]="autoNumberFormat"
+                       (change)="onAutoNumberFormatChange()"
+                       [attr.disabled]="!autoNumber.value ? '' : null" />
+              </div>
+            </th>
+            <ng-container *ngIf="numberOfFrontFrames > 0">
+              <th [attr.colspan]="numberOfFrontFrames" class="bordered-cell">
+                <div id="front-frame-column-header-div">
+                  <ng-container *ngIf="cards.length > 0">
+                    <button (click)="rotateAllFrontImagesRight()" class="image-tool" title="Rotate all front images to the right (clockwise).">
+                      <img class="icon" src="/assets/material-icons/rotate_right-24px.svg" />
+                    </button>
+                    <button (click)="rotateAllFrontImagesLeft()" class="image-tool" title="Rotate all front images to the left (counter-clockwise).">
+                      <img class="icon" src="/assets/material-icons/rotate_left-24px.svg" />
+                    </button>
+                    <button (click)="rotateAllFrontImages180()" class="image-tool" title="Rotate all front images 180 degrees.">
+                      <img class="icon" src="/assets/material-icons/crop_rotate-24px.svg" />
+                    </button>
+                    <button (click)="deskewAllFrontImages()" class="image-tool" title="Deskew all front images.">
+                      <img class="icon" src="/assets/material-icons/g_translate-24px.svg" />
+                    </button>
+                  </ng-container>
+                  <button (click)="appendFrontFrame()" placement="top" title="Add a frame to the front images." *ngIf="canAppendFrame">
+                    <img class="icon" src="/assets/material-icons/add_box-24px.svg" />
+                  </button>
+                  <button (click)="removeLastFrontFrame()" title="Delete the last frame from all cards." *ngIf="canRemoveLastFrontFrame">
+                    <img class="icon" src="/assets/material-icons/delete-24px.svg" />
+                  </button>
+                </div>
+              </th>
+            </ng-container>
+            <ng-container *ngIf="numberOfBackFrames > 0">
+              <th [attr.colspan]="numberOfBackFrames" class="bordered-cell">
+                <div id="back-frame-column-header-div">
+                  <ng-container *ngIf="cards.length > 0">
+                    <button (click)="rotateAllBackImagesRight()" title="Rotate all back images to the right (clockwise).">
+                      <img class="icon" src="/assets/material-icons/rotate_right-24px.svg" />
+                    </button>
+                    <button (click)="rotateAllBackImagesLeft()" title="Rotate all back images to the left (counter-clockwise).">
+                      <img class="icon" src="/assets/material-icons/rotate_left-24px.svg" />
+                    </button>
+                    <button (click)="rotateAllBackImages180()" title="Rotate all back images 180 degrees.">
+                      <img class="icon" src="/assets/material-icons/crop_rotate-24px.svg" />
+                    </button>
+                    <button (click)="deskewAllBackImages()" class="image-tool" title="Deskew all back images.">
+                      <img class="icon" src="/assets/material-icons/g_translate-24px.svg" />
+                    </button>
+                  </ng-container>
+                  <button (click)="appendBackFrame()" title="Add a frame to the back images." *ngIf="canAppendFrame">
+                    <img class="icon" src="/assets/material-icons/add_box-24px.svg" />
+                  </button>
+                  <button (click)="removeLastBackFrame()" title="Delete the last frame from all cards." *ngIf="canRemoveLastBackFrame">
+                    <img class="icon" src="/assets/material-icons/delete-24px.svg" />
+                  </button>
+                </div>
+              </th>
+            </ng-container>
+            <th class="bordered-cell">
+              <div id="orphaned-images-tools-div">
+                <button (click)="selectAllOrphanedImages()" id="select-all-orphaned-images-button" title="{{allOrphanedImagesSelected ? 'Unselect' : 'Select'}} all of the attached images.">
+                  <img class="icon" src="/assets/material-icons/select_all-24px.svg" />
+                </button>
+                <button (click)="deleteSelectedOrphanedImages()" title="Delete the selected attached images." *ngIf="someOrphanedImagesSelected">
+                  <img class="icon" src="/assets/material-icons/delete-24px.svg" />
+                </button>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="height: 0%">
+            <td [attr.colspan]="numberOfFrontFrames -- numberOfBackFrames -- 5"
+                class="insert-card-table-cell bordered-cell"
+                (click)="insertNewCard(0)">
+              add card
+            </td>
+            <td [attr.rowspan]="cards.length * 5 + 2">&nbsp;</td>
+            <td [attr.rowspan]="cards.length * 5 + 2"
+                class="bordered-cell"
+                (drop)="orphanDropOfBitmaps($event)"
+                id="orphaned-images-cell">
+              <div id="orphaned-images-div">
+                <ng-template ngFor [ngForOf]="orphanedImages" let-orphanedImage *ngIf="orphanedImages.length > 0">
+                  <div class="orphaned-image-div">
+                    <img [src]="orphanedImage.dataUrl"
+                         (mousedown)="orphanedImageClick($event, orphanedImage)"
+                         draggable="true"
+                         (dragstart)="orphanDragStart($event, orphanedImage)"
+                         [width]="widthInPixels / 2"
+                         [height]="heightInPixels / 2" />
+                    <div class="orphaned-image-details-div">
+                      <mat-checkbox (click)="onOrphanedImageClick($event, orphanedImage)" [checked]="orphanedImage.isSelected"></mat-checkbox>
+                      <span>{{orphanedImage.filename}}</span>
+                    </div>
+                  </div>
+                </ng-template>
+                <div *ngIf="orphanedImages.length === 0" class="empty-orphaned-images-div" title="This area holds images that were attached to the card-set but were not attached to a card.  These images will be deleted when the card-set is saved.  Feel free to drop images here as a temporary workspace as needed.">
+                  Temporary image storage.
+                </div>
+              </div>
+            </td>
+          </tr>
+          <ng-template ngFor [ngForOf]="cards" let-card let-cardIndex="index">
+            <tr style="height: 0%">
+              <td class="card-tools-cell bordered-cell" rowspan="4" [ngClass]="{'card-default-top card-default-left card-default-bottom': cardIndex === defaultCardIndex}">
+                <div class="card-tools-div">
+                  <button (click)="onRemoveCardClick(cardIndex)" title="Delete this card.">
+                    <img class="icon" src="/assets/material-icons/delete-24px.svg" />
+                  </button>
+                  <button (click)="onFlipCardOrientationClick(card)" title="The card-set is in {{defaultOrientationIsPortrait ? 'portrait' : 'landscape'}} mode.  This card is currently in {{cardOrientationIsPortrait(card)  ? 'portrait' : 'landscape'}} mode.  Set this card orientation to {{cardOrientationIsPortrait(card) ? 'landscape' : 'portrait'}} mode." *ngIf="!cardSetSizeIsSquare">
+                    <img class="icon" src="/assets/material-icons/crop_landscape-24px.svg" *ngIf="cardOrientationIsPortrait(card)" />
+                    <img class="icon" src="/assets/material-icons/crop_portrait-24px.svg" *ngIf="!cardOrientationIsPortrait(card)" />
+                  </button>
+                  <button (click)="startCardAnimation(card)" title="Preview and rotate this card.">
+                    <img class="icon" src="/assets/material-icons/3d_rotation-24px.svg" />
+                  </button>
+                  <button (click)="setDefaultCard(card)" title="Set as default for card-set.">
+                    <img class="icon" src="/assets/material-icons/home-24px.svg" />
+                  </button>
+                  <button (click)="card.rotateLeft()" title="Rotate all images for this card to the left.">
+                    <img class="icon" src="/assets/material-icons/rotate_left-24px.svg" />
+                  </button>
+                  <button (click)="card.rotateRight()" title="Rotate all image for this card to the right.">
+                    <img class="icon" src="/assets/material-icons/rotate_right-24px.svg" />
+                  </button>
+                  <button (click)="onMoveToCardSetClick(card)" title="Move this card to another card-set.">
+                    <img class="icon" src="/assets/material-icons/call_missed-24px.svg" />
+                  </button>
+                  <button (click)="moveCardUp(card)" title="Move card up." *ngIf="cardCanMoveUp(card)">
+                    <img class="icon" src="/assets/material-icons/arrow_drop_up-24px.svg" />
+                  </button>
+                  <button (click)="moveCardDown(card)" title="Move card down." *ngIf="cardCanMoveDown(card)">
+                    <img class="icon" src="/assets/material-icons/arrow_drop_down-24px.svg" />
+                  </button>
+                </div>
+              </td>
+              <td rowspan="4" [ngClass]="{'card-default-top card-default-bottom': cardIndex === defaultCardIndex}" class="index-column bordered-cell">
+                {{ cardIndex + 1 }}
+              </td>
+              <td rowspan="4"
+                  id="number-cell"
+                  placeholder="Number."
+                  class="bordered-cell"
+                  [attr.contenteditable]="autoNumber.value ? 'false' : 'true'"
+                  [ngClass]="{'card-default-top card-default-bottom': cardIndex === defaultCardIndex}"
+                  [(appContentEditableModel)]="card.number.value">
+              </td>
+              <td [ngClass]="{'card-default-top': cardIndex === defaultCardIndex}" class="bordered-cell">
+                <ng-container *ngIf="numberOfFrontFrames > 0">
+                  <div class="title-tools-div">
+                    <mat-slide-toggle [formControl]="card.titleIsFrontCaption" (change)="onTitleIsFrontCaptionClick(card)"></mat-slide-toggle>
+                    <div>{{card.titleIsFrontCaption.value ? 'Auto' : 'Manual'}}</div>
+                  </div>
+                </ng-container>
+              </td>
+              <ng-template ngFor [ngForOf]="card.front.imageFrames" let-imageFrame>
+                <td class="image-tools-cell bordered-cell" [ngClass]="{'card-default-top': cardIndex === defaultCardIndex}">
+                  <ng-container *ngTemplateOutlet="imageFrameTools; context: {card: card, cardFace: card.front, imageFrame: imageFrame}">
+                  </ng-container>
+                </td>
+              </ng-template>
+              <ng-template ngFor [ngForOf]="card.back.imageFrames" let-imageFrame>
+                <td class="image-tools-cell bordered-cell" [ngClass]="{'card-default-top': cardIndex === defaultCardIndex}">
+                  <ng-container *ngTemplateOutlet="imageFrameTools; context: {card: card, cardFace: card.back, imageFrame: imageFrame}">
+                  </ng-container>
+                </td>
+              </ng-template>
+              <td rowspan="4"
+                  class="notes-cell bordered-cell"
+                  contenteditable="true"
+                  placeholder="Notes."
+                  [(appContentEditableModel)]="card.notes.value"
+                  [ngClass]="{'card-default-top card-default-right card-default-bottom': cardIndex === defaultCardIndex}">
+              </td>
+            </tr>
+            <tr style="height: 0%">
+              <td rowspan="3"
+                  class="title-cell bordered-cell"
+                  placeholder="Title."
+                  [attr.contenteditable]="card.titleIsFrontCaption.value ? 'false' : 'true'"
+                  [ngClass]="{'card-default-bottom': cardIndex === defaultCardIndex}"
+                  [(appContentEditableModel)]="card.title.value"></td>
+              <ng-template ngFor [ngForOf]="card.front.imageFrames" let-imageFrame let-imageFrameIndex="index">
+                <td (dragover)="allowDragOver($event)"
+                    (drop)="frameDropOfBitmaps($event, card, card.front, imageFrame)"
+                    draggable="true"
+                    (dragstart)="dragStart($event, card, card.front, imageFrame)"
+                    class="image-cell bordered-cell">
+                  <ng-container *ngTemplateOutlet="imageFrameBitmap; context: {card: card, cardFace: card.front, imageFrame: imageFrame, imageFrameIndex: imageFrameIndex}">
+                  </ng-container>
+                </td>
+              </ng-template>
+              <ng-template ngFor [ngForOf]="card.back.imageFrames" let-imageFrame let-imageFrameIndex="index">
+                <td (dragover)="allowDragOver($event)"
+                    (drop)="frameDropOfBitmaps($event, card, card.back, imageFrame)"
+                    draggable="true"
+                    (dragstart)="dragStart($event, card, card.back, imageFrame)"
+                    class="image-cell bordered-cell">
+                  <ng-container *ngTemplateOutlet="imageFrameBitmap; context: {card: card, cardFace: card.back, imageFrame: imageFrame, imageFrameIndex: imageFrameIndex}">
+                  </ng-container>
+                </td>
+              </ng-template>
+            </tr>
+            <tr style="height: 0%">
+              <ng-template ngFor [ngForOf]="card.front.imageFrames" let-imageFrame>
+                <ng-container *ngIf="imageFrame.bitmapImage === null">
+                  <td class="bordered-cell">&nbsp;</td>
+                </ng-container>
+                <ng-container *ngIf="imageFrame.bitmapImage !== null">
+                  <td contenteditable="true"
+                      [(appContentEditableModel)]="imageFrame.bitmapImage.filename"
+                      placeholder="Filename."
+                      class="filename-cell bordered-cell"
+                      title="Filename.  Image filename.&#13;The image filename can be used to sort the images when placing them in the card set."></td>
+                </ng-container>
+              </ng-template>
+              <ng-template ngFor [ngForOf]="card.back.imageFrames" let-imageFrame>
+                <ng-container *ngIf="imageFrame.bitmapImage === null">
+                  <td class="bordered-cell">&nbsp;</td>
+                </ng-container>
+                <ng-container *ngIf="imageFrame.bitmapImage !== null">
+                  <td contenteditable="true"
+                      [(appContentEditableModel)]="imageFrame.bitmapImage.filename"
+                      placeholder="Filename."
+                      class="filename-cell bordered-cell"
+                      title="Filename.  Image filename.&#13;The image filename can be used to sort the images when placing them in the card set."></td>
+                </ng-container>
+              </ng-template>
+            </tr>
+            <tr style="height: 0%">
+              <ng-container *ngIf="numberOfFrontFrames > 0">
+                <td [attr.colspan]="numberOfFrontFrames"
+                    contenteditable="true"
+                    [(appContentEditableModel)]="card.front.caption.value"
+                    [ngClass]="{'card-default-bottom': cardIndex === defaultCardIndex}"
+                    class="caption-cell bordered-cell"
+                    placeholder="Caption.">
+                  <div>
+                  </div>
+                </td>
+              </ng-container>
+              <ng-container *ngIf="numberOfBackFrames > 0">
+                <td [attr.colspan]="numberOfBackFrames"
+                    contenteditable="true"
+                    [(appContentEditableModel)]="card.back.caption.value"
+                    [ngClass]="{'card-default-bottom': cardIndex === defaultCardIndex}"
+                    class="caption-cell bordered-cell"
+                    placeholder="Caption."></td>
+              </ng-container>
+            </tr>
+            <tr style="height: 0%">
+              <td [attr.colspan]="numberOfFrontFrames -- numberOfBackFrames -- 5"
+                  class="insert-card-table-cell bordered-cell"
+                  (click)="insertNewCard(cardIndex + 1)">
+                add card
+              </td>
+            </tr>
+          </ng-template>
+          <tr id="height-fill-row">
+            <td [attr.colspan]="numberOfFrontFrames -- numberOfBackFrames -- 7"></td>
+          </tr>
+        </tbody>
+      </table>
+    </ng-container>
+  </div>
+</app-sidebar-template>
+<ng-template #imageFrameTools let-card="card" let-cardFace="cardFace" let-imageFrame='imageFrame'>
+  <div class="image-frame-tools">
+    <ng-container *ngIf="frameHasImage(imageFrame)">
+      <button (click)="onClearBitmapClick(imageFrame)" title="Delete this image.  The frame remains.">
+        <img src="/assets/material-icons/delete-24px.svg" />
+      </button>
+      <button (click)="onRotateImageFrameRightClick(imageFrame)" title="Rotate this image to the right (clockwise).">
+        <img src="/assets/material-icons/rotate_right-24px.svg" />
+      </button>
+      <button (click)="onRotateImageFrameLeftClick(imageFrame)" title="Rotate this image to the left (counter-clockwise).">
+        <img src="/assets/material-icons/rotate_left-24px.svg" />
+      </button>
+      <button (click)="onRotateImageFrame180Click(imageFrame)" title="Rotate this image 180 degrees.">
+        <img src="/assets/material-icons/crop_rotate-24px.svg" />
+      </button>
+      <button (click)="onRecognizeTextClick(imageFrame)" title="Perform OCR on this image.">
+        <img src="/assets/material-icons/visibility-24px.svg" />
+      </button>
+      <button (click)="onDeskewImageFrameClick(imageFrame)" title="Deskew this image.">
+        <img src="/assets/material-icons/g_translate-24px.svg" />
+      </button>
+      <button (click)="onAutoOrientClick(imageFrame)" title="Auto-orient this image.">
+        <img src="/assets/material-icons/text_rotate_up-24px.svg" />
+      </button>
+      <button (click)="onUseTextForCaptionClick(cardFace, imageFrame)" title="Use OCR for caption.">
+        <img src="/assets/material-icons/wb_auto-24px.svg" />
+      </button>
+      <button (click)="onRestoreImageFrameClick(imageFrame)" title="Restore the image to the original.">
+        <img src="/assets/material-icons/undo-24px.svg" />
+      </button>
+    </ng-container>
+    <button (click)="onInsertBlankImageFrameClick(card, cardFace, imageFrame)" title="Insert a empty image here shifting images to the right and down.  A new card is always added to the end to make room for the insert.">
+      <img src="/assets/material-icons/subdirectory_arrow_right-24px.svg" />
+    </button>
+    <button (click)="onDeleteImageFrameClick(card, cardFace, imageFrame)" title="Delete this image and shift all following images up.">
+      <img src="/assets/material-icons/close-24px.svg" />
+    </button>
+    <button (click)="onSetImageFrameAsDefaultClick(cardFace, imageFrame)" title="Set this image as the default for the card.">
+      <img src="/assets/material-icons/home-24px.svg" />
+    </button>
+    <button (click)="onShiftImageFrameLeftClick(cardFace, imageFrame)" *ngIf="imageFrameCanShiftLeft(cardFace, imageFrame)" title="Shift this image to the left.">
+      <img src="/assets/material-icons/arrow_left-24px.svg" />
+    </button>
+    <button (click)="onShiftImageFrameRightClick(cardFace, imageFrame)" *ngIf="imageFrameCanShiftRight(cardFace, imageFrame)" title="Shift this image to the right.">
+      <img src="/assets/material-icons/arrow_right-24px.svg" />
+    </button>
+  </div>
+</ng-template>
+<ng-template #imageFrameBitmap let-card="card" let-cardFace="cardFace" let-imageFrame="imageFrame" let-imageFrameIndex="imageFrameIndex">
+  <div class="image-container">
+    <ng-container *ngIf="imageFrame.bitmapImage?.dataUrl === null">
+      <img [src]="missingBitmapImage"
+           [width]="cardWidthInPixels(card)"
+           [height]="cardHeightInPixels(card)"
+           [ngClass]="{'default-image': cardFace.defaultFrameIndex === imageFrameIndex}" />
+    </ng-container>
+    <ng-container *ngIf="imageFrame.bitmapImage?.dataUrl !== null">
+      <img [src]="imageFrame.bitmapImage.dataUrl"
+           [width]="cardWidthInPixels(card)"
+           [height]="cardHeightInPixels(card)"
+           [ngClass]="{'default-image': cardFace.defaultFrameIndex === imageFrameIndex}" />
+    </ng-container>
+    <div class="progress-container">
+      <ng-container *ngIf="frameHasImage(imageFrame) && imageFrame.bitmapImage.progress !== null">
+        <mat-progress-bar [value]="imageFrame.bitmapImage.progress"></mat-progress-bar>
+        <span>{{imageFrame.bitmapImage.progress | number : '1.0-0'}}%</span>
+      </ng-container>
+    </div>
+  </div>
+</ng-template>

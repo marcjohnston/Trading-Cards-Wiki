@@ -1,0 +1,51 @@
+[sidebar] {
+  & .card-set-card {
+    background-color: #DDDDDD;
+  }
+
+  & .release-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #DDDDDD;
+
+    & div {
+      font-size: 0.7rem;
+    }
+  }
+}
+
+[main] {
+  & #container {
+    display: flex;
+    flex-direction: column;
+
+    & #card-set-title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 14pt;
+      padding-top: 5px;
+      padding-bottom: 5px;
+    }
+
+    & #card {
+      padding-bottom: 2rem;
+
+      & #card-images {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+
+        & #back {
+          @media (max-width: 767px) {
+            display: none;
+          }
+        }
+      }
+
+      & #card-title {
+        font-weight: bold;
+        text-align: center;
+      }
+    }
+  }
+}

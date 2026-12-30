@@ -1,0 +1,24 @@
+@import "~src/global-styles/variables.scss";
+
+footer {
+  display: flex; // Render the children using Flexbox.
+  flex-direction: column; // Render the children into columns so that each child is a row.
+  align-items: center; // Flexbox horizontal align (flex-direction: column).
+  justify-content: center; // Flexbox justify vertically (flex-direction: column).
+  height: $footer-height; // Set the height of the footer.
+  flex: 0 0 auto; // Do not allow the footer to shrink, if all of the contents are not used.
+
+  & ul {
+    margin: 0;
+    padding: 0;
+
+    & li {
+      list-style-type: none;
+      display: inline;
+    }
+
+    & li:not(:first-child):before {
+      content: " | ";
+    }
+  }
+}

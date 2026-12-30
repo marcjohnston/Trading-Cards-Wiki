@@ -1,0 +1,41 @@
+<app-sidebar-template>
+  <ng-container sidebar>
+    <ng-container *ngIf="!isAuthenticated && errors.length === 0">
+      <app-sidebar-card (click)="onLoginClick()">
+        <ng-container card-title>
+          Login
+        </ng-container>
+      </app-sidebar-card>
+      <app-sidebar-card (click)="onForgotPasswordClick()" *ngIf="!isAuthenticated">
+        <ng-container card-title>
+          Forgot Password
+        </ng-container>
+      </app-sidebar-card>
+    </ng-container>
+  </ng-container>
+  <ng-container main>
+    <ng-container *ngIf="!isAuthenticated && errors.length === 0">
+      <form [formGroup]="formGroup">
+        <div>Login to complete confirmation of your email account.</div>
+        <mat-form-field id="email-address">
+          <input matInput
+                 formControlName="emailAddress"
+                 placeholder="Email Address" />
+        </mat-form-field>
+        <mat-form-field id="password">
+          <input matInput
+                 type="password"
+                 formControlName="password"
+                 placeholder="Password" />
+        </mat-form-field>
+      </form>
+    </ng-container>
+    <ng-template ngFor [ngForOf]="errors" let-error>
+      <div>{{error}}</div>
+    </ng-template>
+    <ng-template ngFor [ngForOf]="messages" let-message>
+      <div>{{message}}</div>
+    </ng-template>
+  </ng-container>
+</app-sidebar-template>
+

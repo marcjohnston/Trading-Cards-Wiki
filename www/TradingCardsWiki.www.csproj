@@ -1,0 +1,200 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <TypeScriptCompileBlocked>true</TypeScriptCompileBlocked>
+    <TypeScriptToolsVersion>Latest</TypeScriptToolsVersion>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <SpaRoot>ClientApp\</SpaRoot>
+    <DefaultItemExcludes>$(DefaultItemExcludes);$(SpaRoot)node_modules\**</DefaultItemExcludes>
+
+    <!-- Set this to true if you enable server-side prerendering -->
+    <BuildServerSideRenderer>false</BuildServerSideRenderer>
+    <AssemblyName>TradingCardsWiki.www</AssemblyName>
+    <RootNamespace>TradingCardsWiki.www</RootNamespace>
+    <UserSecretsId>feae0e20-3ad2-4ebb-83fd-3f752b2b6b3c</UserSecretsId>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <TypeScriptExperimentalDecorators>true</TypeScriptExperimentalDecorators>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.ApiAuthorization.IdentityServer" Version="3.1.6" />
+    <PackageReference Include="Microsoft.AspNetCore.SpaServices.Extensions" Version="3.1.6" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="3.1.21" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite.Core" Version="3.1.6" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="5.0.0" />
+    <PackageReference Include="Microsoft.TypeScript.MSBuild" Version="3.9.7">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="3.1.4" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="5.5.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="5.5.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="5.5.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Don't publish the SPA source files, but do show them in the project files list -->
+    <Content Remove="$(SpaRoot)**" />
+    <None Remove="$(SpaRoot)**" />
+    <None Include="$(SpaRoot)**" Exclude="$(SpaRoot)node_modules\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="ClientApp\src\app\admin\select-accounts-dialog\select-accounts-dialog-data.ts" />
+    <None Remove="ClientApp\src\app\admin\select-rights-dialog\role-rights.ts" />
+    <None Remove="ClientApp\src\app\admin\select-rights-dialog\role-rights-dialog-data.ts" />
+    <None Remove="ClientApp\src\app\admin\roles\get-roles.ts" />
+    <None Remove="ClientApp\src\app\admin\roles\users.component.spec.ts" />
+    <None Remove="ClientApp\src\app\admin\roles\users.component.ts" />
+    <None Remove="ClientApp\src\app\admin\settings\get-setting.ts" />
+    <None Remove="ClientApp\src\app\admin\status\put-status.ts" />
+    <None Remove="ClientApp\src\app\card-set-designer\ide\new-image.ts" />
+    <None Remove="ClientApp\src\app\card-set-designer\task-queue\bitmap-changed-sync-action.ts" />
+    <None Remove="ClientApp\src\app\card-set-designer\task-queue\load-bitmap-sync-action.ts" />
+    <None Remove="ClientApp\src\app\card-set-designer\task-queue\recognize-text-task.ts" />
+    <None Remove="ClientApp\src\app\card-set-designer\task-queue\rotate-image-180-task.ts" />
+    <None Remove="ClientApp\src\app\card-set-designer\task-queue\rotate-image-left-task.ts" />
+    <None Remove="ClientApp\src\app\card-set-designer\task-queue\rotate-image-right-task.ts" />
+    <None Remove="ClientApp\src\app\card-set-designer\task-queue\task.ts" />
+    <None Remove="ClientApp\src\app\contact\post-contact.ts" />
+    <None Remove="ClientApp\src\app\edit-manufacturer-dialog\edit-manufacturer-dialog-form-group.ts" />
+    <None Remove="ClientApp\src\app\interceptors\http-response-error-interceptor.service.ts" />
+    <None Remove="ClientApp\src\app\interceptors\maintenance-mode-interceptor\maintenance-mode-interceptor.ts" />
+    <None Remove="ClientApp\src\app\modules\error-messages\error-messages.module.ts" />
+    <None Remove="ClientApp\src\app\release\card-checklist.ts" />
+    <None Remove="ClientApp\src\app\release\card-set-checklist.ts" />
+    <None Remove="ClientApp\src\app\release\checklist.ts" />
+    <None Remove="ClientApp\src\app\release\get-card-checklist.ts" />
+    <None Remove="ClientApp\src\app\release\get-card-set-checklist.ts" />
+    <None Remove="ClientApp\src\app\release\get-checklist.ts" />
+    <None Remove="ClientApp\src\app\release\get-default-image.ts" />
+    <None Remove="ClientApp\src\app\release\get-parallel-card-map.ts" />
+    <None Remove="ClientApp\src\app\release\get-parallel-card-set.ts" />
+    <None Remove="ClientApp\src\app\release\parallel-card-checklist.ts" />
+    <None Remove="ClientApp\src\app\release\put-checklist.ts" />
+    <None Remove="ClientApp\src\app\release\release.component.spec.ts" />
+    <None Remove="ClientApp\src\app\release\release.component.ts" />
+    <None Remove="ClientApp\src\app\reset-password\reset-password-request.ts" />
+    <None Remove="ClientApp\src\app\reset-password\reset-password.component.spec.ts" />
+    <None Remove="ClientApp\src\app\reset-password\reset-password.component.ts" />
+    <None Remove="ClientApp\src\app\services\rest\card-set\get-card-size.ts" />
+    <None Remove="ClientApp\src\app\services\rest\image\image-service.ts" />
+    <None Remove="ClientApp\src\app\services\signal-r-hub.ts" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TypeScriptCompile Remove="ClientApp\src\app\account-confirmation\account-confirmation-form-group.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\admin\edit-setting-dialog\edit-setting-dialog-data.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\admin\edit-setting-dialog\edit-setting-dialog-form-group.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\admin\email-test\email-test-form-group.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\admin\jwt\claim.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\admin\monitors\get-monitor.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\admin\edit-role-dialog\edit-role-dialog-data.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\admin\edit-role-dialog\edit-role-dialog-form-group.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\admin\rights\get-right.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\admin\select-accounts-dialog\selectable-account.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\admin\select-roles-dialog\select-roles-dialog-data.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\admin\select-roles-dialog\selectable-role.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\admin\roles\post-role.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\admin\roles\put-role.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\admin\settings\put-setting.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\admin\settings\setting-data-type-enum.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\card-flipper-dialog\card-flipper-dialog-data.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\card-set-designer\card-set-designer-can-deactivate.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\card-set-designer\ide\ide-card-face.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\card-set-designer\ide\ide-card.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\card-set-designer\ide\ide-image-frame.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\card-set-designer\ide\ide-image-position-cursor.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\card-set-designer\ide\ide-image-position.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\card-set-designer\image-sorting\first-to-last-front-then-back-image-position-cursor.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\card-set-designer\task-queue\auto-orient-task.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\card-set-designer\task-queue\deskew-task.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\card-set-designer\task-queue\restore-image-task.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\card-set-selector\card-set-selector-data.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\change-password\change-password-form-group.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\contact\contact-form-group.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\edit-genre-dialog\edit-genre-dialog-data.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\edit-genre-dialog\edit-role-dialog-form-group.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\edit-manufacturer-dialog\edit-manufacturer-dialog-data.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\filter-select\select-item.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\flip-test\get-image-details.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\forgot-password-dialog\forgot-password-dialog-data.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\forgot-password-dialog\forgot-password-dialog-form-group.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\login\login-form-group.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\modules\pagination\pagination.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\profile\profile-form-group.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\registration\registration-form-group.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\release\get-card.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\release\release-form-group.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\reset-password\reset-password-form-group.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\services\authenticated-can-activate-guard\authenticated-can-activate-guard.service.spec.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\services\authenticated-can-activate-guard\authenticated-can-activate-guard.service.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\services\rest\card-set\card-set-event-type-enum.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\services\rest\card-set\card-set-event-type.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\services\rest\image\bitmap-format-id-enum.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\services\rest\image\get-image-details-response.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\services\rest\image\move-image-request.ts" />
+    <TypeScriptCompile Remove="ClientApp\src\app\services\settings\site-status-setting-enum.ts" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\API\TradingCardsWiki.Providers.csproj" />
+    <ProjectReference Include="..\Database\TradingCardsWiki.Database.csproj" />
+    <ProjectReference Include="..\TradingCardsWiki.Api.Models.Administrative\TradingCardsWiki.Api.Models.Administrative.csproj" />
+    <ProjectReference Include="..\TradingCardsWiki.Api.Models\TradingCardsWiki.Api.Models.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TypeScriptCompile Include="..\..\..\marc-johnston%2540outlook.com\TradingCardsWiki\www\ClientApp\src\app\services\authentication\authentication.service.spec.ts" />
+    <TypeScriptCompile Include="..\..\..\marc-johnston%2540outlook.com\TradingCardsWiki\www\ClientApp\src\app\services\authentication\authentication.service.ts" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TypeScriptCompile Update="ClientApp\src\app\card-set-designer\task-queue\rotate-image-180-task.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Update="ClientApp\src\app\card-set-designer\task-queue\rotate-image-right-task.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Update="ClientApp\src\app\release\get-card-checklist.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="ClientApp\src\app\maintenance-mode\" />
+  </ItemGroup>
+
+  <Target Name="DebugEnsureNodeEnv" BeforeTargets="Build" Condition=" '$(Configuration)' == 'Debug' And !Exists('$(SpaRoot)node_modules') ">
+    <!-- Ensure Node.js is installed -->
+    <Exec Command="node --version" ContinueOnError="true">
+      <Output TaskParameter="ExitCode" PropertyName="ErrorCode" />
+    </Exec>
+    <Error Condition="'$(ErrorCode)' != '0'" Text="Node.js is required to build and run this project. To continue, please install Node.js from https://nodejs.org/, and then restart your command prompt or IDE." />
+    <Message Importance="high" Text="Restoring dependencies using 'npm'. This may take several minutes..." />
+    <Exec WorkingDirectory="$(SpaRoot)" Command="npm install" />
+  </Target>
+
+  <Target Name="PublishRunWebpack" AfterTargets="ComputeFilesToPublish">
+    <!-- As part of publishing, ensure the JS resources are freshly built in production mode -->
+    <Exec WorkingDirectory="$(SpaRoot)" Command="npm install" />
+    <Exec WorkingDirectory="$(SpaRoot)" Command="npm run build -- --prod" />
+    <Exec WorkingDirectory="$(SpaRoot)" Command="npm run build:ssr -- --prod" Condition=" '$(BuildServerSideRenderer)' == 'true' " />
+
+    <!-- Include the newly-built files in the publish output -->
+    <ItemGroup>
+      <DistFiles Include="$(SpaRoot)dist\**; $(SpaRoot)dist-server\**" />
+      <DistFiles Include="$(SpaRoot)node_modules\**" Condition="'$(BuildServerSideRenderer)' == 'true'" />
+      <ResolvedFileToPublish Include="@(DistFiles->'%(FullPath)')" Exclude="@(ResolvedFileToPublish)">
+        <RelativePath>%(DistFiles.Identity)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+
+</Project>

@@ -1,0 +1,8 @@
+<div id="card">
+  <div id="header" (click)="openClose()" [ngClass]="cardTitleClass">
+    <ng-content select="[card-title]"></ng-content>
+  </div>
+  <div id="content" [ngClass]="{'hide' : !isOpen}">
+    <ng-content select="[card-content]"></ng-content>
+  </div>
+</div>

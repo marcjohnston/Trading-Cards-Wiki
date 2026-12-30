@@ -1,0 +1,55 @@
+<app-sidebar-template>
+  <ng-container sidebar>
+    <app-sidebar-card [routerLink]="['/releases']">
+      <ng-container card-title>
+        Browse Releases
+      </ng-container>
+    </app-sidebar-card>
+    <hr />
+    <app-sidebar-card (click)="onEditClick()" *ngIf="formGroup.disabled">
+      <ng-container card-title>
+        Edit
+      </ng-container>
+    </app-sidebar-card>
+    <app-sidebar-card (click)="onSaveClick()" *ngIf="formGroup.enabled">
+      <ng-container card-title>
+        Save
+      </ng-container>
+    </app-sidebar-card>
+    <app-sidebar-card (click)="onCancelClick()" *ngIf="formGroup.enabled">
+      <ng-container card-title>
+        Cancel
+      </ng-container>
+    </app-sidebar-card>
+    <app-sidebar-card (click)="onResendConfirmationEmailClick()" *ngIf="!emailVerified && formGroup.disabled">
+      <ng-container card-title>
+        Resend Confirmation Email
+      </ng-container>
+    </app-sidebar-card>
+    <app-sidebar-card [routerLink]="['/change-password']" *ngIf="formGroup.disabled">
+      <ng-container card-title>
+        Change Password
+      </ng-container>
+    </app-sidebar-card>
+  </ng-container>
+  <ng-container main>
+    <form [formGroup]="formGroup">
+      <div>
+        Account Details
+      </div>
+      <mat-form-field id="username">
+        <input matInput
+               formControlName="username"
+               placeholder="Username" />
+      </mat-form-field>
+      <mat-form-field id="email-address">
+        <input matInput
+               formControlName="emailAddress"
+               placeholder="Email Address" />
+      </mat-form-field>
+    </form>
+    <ng-template ngFor [ngForOf]="messages" let-message>
+      <div>{{message}}</div>
+    </ng-template>
+  </ng-container>
+</app-sidebar-template>

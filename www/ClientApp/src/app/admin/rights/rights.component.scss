@@ -1,0 +1,15 @@
+.hide {
+  display: none;
+}
+
+table {
+  width: 100%;
+
+  .highlight {
+    background-color: yellow;
+  }
+
+  [mat-row]:hover {
+    background-color: yellow;
+  }
+}

@@ -1,0 +1,347 @@
+@import "~src/global-styles/variables.scss";
+
+.tooltip {
+  position: absolute;
+
+  & img {
+    width: 20px;
+    height: 20px;
+  }
+
+  & .tooltip-text {
+    visibility: hidden;
+    width: 240px;
+    background-color: #555;
+    color: #fff;
+    text-align: left;
+    padding: 5px;
+    border-radius: 6px;
+
+    /* Position the tooltip text */
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: -100%;
+
+    /* Fade in tooltip */
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  & .tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 10%;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #555 transparent transparent transparent;
+  }
+}
+
+.tooltip:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+::ng-deep .mat-tooltip {
+  font-size: 0.9rem; // Make the tooltip font size a bit smaller.
+}
+
+::ng-deep .mat-select-panel-class {
+  margin: 35px 15px; // We need to move the drop-down panel down and to the left a bit for it to look right.
+}
+
+[sidebar] {
+  & .image-sort-button-div {
+    display: flex; // The button and text will be rendered with flex.
+    padding: 2px 0px; // We need some padding above and below each button.
+
+    & button {
+      border: 0; // The buttons do not look good with a border, especially with the yellow background.
+      width: 29px; // Buttons are fixed in size.
+      height: 33px; // The buttons are fixed in size.
+    }
+
+    & span {
+      font-size: 0.9em; // Make the text a bit smaller.
+      align-self: center; // Center the text vertically.
+      padding-left: 1em; // Adding some padding to the left for spacing between the button and the text.
+    }
+
+    & .sort-order-selected {
+      background-color: #ffd740; // Replicate the color from material for the slide-toggles.
+    }
+  }
+
+  & mat-list-item {
+    height: 70px; // The card-set-designer is putting mat-form-fields in the sidebar.  The side-bar list items need more height.
+    cursor: pointer; // Buttons need to have pointers.
+  }
+
+  & #task-panel-header {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  & .task-title {
+    font-size: 0.8em;
+  }
+
+  & [import-description] {
+    font-size: 0.8em;
+  }
+}
+
+[main] {
+  display: flex;
+  height: 100%;
+
+  & .image-frame-tools {
+    display: flex;
+    flex-wrap: wrap; // The buttons will wrap onto subsequent lines.
+    & button {
+      width: 20px; // We want a fixed width.
+      height: 20px; // We want a fixed height.
+      padding: 0; // We need to drop the padding for the icon.
+      cursor: pointer;
+
+      & img {
+        width: 16px; // The .svg image sizes need to be set 2 pixels smaller than the buttons.
+        height: 16px; // The .svg image sizes need to be set 2 pixels smaller than the buttons.
+      }
+    }
+  }
+
+  & .default-image {
+    border: 2px solid blue;
+  }
+
+  & .image-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  & .progress-container {
+    display: flex;
+    height: 12px;
+
+    & mat-progress-bar {
+      padding: 4px 0 4px 0; // Ensure there is some padding around the progress bar.
+    }
+
+    & span {
+      padding-left: 5px; // Ensure there is some space between the progress bar and the text.
+      font-size: 0.6rem; // We want the 0% to 100% progress text to be fairly small.
+    }
+  }
+
+  & .icon {
+    width: 16px; // Image tool icons are 16x16.
+    height: 16px; // Image tool icons are 16x16.
+  }
+
+  & #card-set-table {
+    & table {
+      border-collapse: collapse; // Collapsed the borders of ALL child tables so that the borders overlap and give a single border appearance.
+    }
+
+    & .bordered-cell {
+      border: 1px solid #c8c8c8; // We need provide borders for the body and header table cells of ONLY the card-set-table; no children tables.
+    }
+
+    & thead {
+      & .orphaned-images-title-header-cell {
+        //     padding: 0 50px 0 50px; // Add spacing before and after the title so that the column has sufficient width to look good.
+      }
+
+      & #orphaned-images-tools-div {
+        height: 20px;
+        display: flex;
+
+        & button {
+          width: 20px; // We want a fixed width for the buttons.
+          height: 20px; // We want a fixed height for the buttons.
+          padding: 0; // We need to remove the padding for the icons to make them minimal in size.
+          cursor: pointer; // Change the pointer.
+        }
+      }
+    }
+
+    & #title-cell mat-form-field {
+      width: 100%; // The title form-field needs to be 100% width so that the mat-input will be 100%.
+    }
+
+    & #default-size-cell mat-form-field {
+      width: 100%; // The default size form-field needs to be 100% width so that the mat-select will be 100%.
+    }
+
+    & mat-slide-toggle {
+      transform: scale(0.75); // We want ALL of the child slide toggles to be a bit smaller than normal.
+      height: 20px; // We need the slider to only consume 20px tall to fix the tools row height of 20px.
+    }
+
+    & .insert-card-table-cell {
+      text-align: center; // The add card text should be centered.
+      cursor: pointer; // Change the pointer.
+    }
+
+    & .insert-card-table-cell:hover {     
+      background-color: yellow; // When the mouse hovers the add card button ... show the hover color.
+    }
+
+    & [contenteditable], .index-column {
+      padding: 3px 5px 3px 5px; // Set padding for all of the cells that are content-editable and the index column with 3px top and bottom and 5px left and right.
+    }
+
+    & [contenteditable=true]:empty:before {
+      content: attr(placeholder); // Add placeholder text to content-editable cells that are empty.
+      color: gray; // Set the placeholder text color.
+    }
+
+    & .index-column {
+      text-align: right; // The index numbers are all right-aligned.  The class is used for the header and cells.
+    }
+
+    & .card-default-top {
+      border-top: $card-editor-default-card-border; // Specify a blue border for default card table cells.
+    }
+
+    & .card-default-left {
+      border-left: $card-editor-default-card-border; // Specify a blue border for default card table cells.
+    }
+
+    & .card-default-right {
+      border-right: $card-editor-default-card-border; // Specify a blue border for default card table cells.
+    }
+
+    & .card-default-bottom {
+      border-bottom: $card-editor-default-card-border; // Specify a blue border for default card table cells.
+    }
+
+    & #auto-number-column-header-div {
+      display: flex; // We will use flexbox to layout the children of the card number column header.
+      justify-content: space-between; // We want all of the items to stretch to the full width of the header cell.
+      height: 20px;
+
+      & #auto-number-format-input {
+        flex: 1 0 auto; // Allow this input box to grow as needed.
+        width: 75px; // We only need 75px for the auto-format-input.
+      }
+    }
+
+    & #front-frame-column-header-div {
+      display: flex; // We will use flexbox to layout the children of the front frames column header.
+      justify-content: flex-end; // We want all of the items to stretch to the full width of the header cell.
+      height: 20px;
+
+      & button {
+        width: 20px; // We want a fixed width for the buttons.
+        height: 20px; // We want a fixed height for the buttons.
+        padding: 0; // We need to remove the padding for the icons to make them minimal in size.
+        cursor: pointer; // Change the pointer.
+      }
+    }
+
+    & #back-frame-column-header-div {
+      display: flex; // We will use flexbox to layout the children of the back frames column header.
+      justify-content: flex-end; // We want all of the items to stretch to the full width of the header cell.
+      height: 20px;
+
+      & button {
+        width: 20px; // We want a fixed width for the buttons.
+        height: 20px; // We want a fixed height for the buttons.
+        padding: 0; // We need to remove the padding for the icons to make them minimal in size.
+        cursor: pointer; // Change the pointer.
+      }
+    }
+
+    & .image-tools-cell {
+      vertical-align: top;
+
+      & app-image-frame-tools {
+        display: block; // Block display is required to make the frame height smaller to just fit the buttons.
+      }
+    }
+
+    & #number-cell {
+      text-align: center; // The card number should be center justified.
+    }
+
+    & .title-tools-div {
+      display: flex; // We will use flexbox to layout the children of the title cell for each card.
+      justify-content: center; // Ensure the items are centered vertically.  This is for the mat-slider-toggle and the associated text.
+    }
+
+    & .title-cell {
+      text-align: center; // Align the title of the card centered.
+    }
+
+    & .notes-cell {
+      vertical-align: top; // For the notes column, we want the text to start at the top.
+    }
+
+    & .caption-cell {
+      vertical-align: top; // Ensure the text is vertically aligned at the top.
+    }
+
+    & .card-tools-cell {
+      width: 20px;
+      vertical-align: top; // We need the card-tools to be aligned to the top.
+      & .card-tools-div {
+        display: flex; // We will use flexbox for a vertical layout of the card buttons.  This div is required because we cannot use flexbox on the TD.
+        flex-direction: column;
+
+        & button {
+          width: 20px; // We want a fixed width for the buttons.
+          height: 20px; // We want a fixed height for the buttons.
+          padding: 0; // We need to remove the padding for the icons to make them minimal in size.
+          cursor: pointer; // Change the pointer.
+        }
+      }
+    }
+  }
+
+  & #height-fill-row {
+    height: 100%; // This row will take all of the extra height needed for the orphaned images.
+  }
+
+  & #orphaned-images-cell {
+    vertical-align: top; // The flexbox div needs to be aligned at the top.
+    background-color: rgb(250, 250, 250); // Render a very faint lightgray background.
+    & #orphaned-images-div {
+      display: flex; // We will use flexbox for layout.
+      flex-wrap: wrap; // We want all of the orphaned images to wrap.
+      align-content: flex-start; // We want all of the orphaned images to be aligned at the top.
+      & .empty-orphaned-images-div {
+        display: flex; // We want to use flexbox for the layout of the empty orphaned images box.
+        width: 300px; // Make the empty box 300 pixels wide.  This solves the minimum width needed.
+        height: 150px; // Make the empty box 150px tall.  This solves the minimum height needed.
+        align-items: center; // Center the text horizontally.
+        justify-content: center; // Center the text vertically.
+      }
+
+      & .orphaned-image-div {
+        display: flex; // We will use flexbox to layout the image and the details.
+        flex-direction: column; // Position the image above the details.
+        padding: 5px; // Put a 5px padding around the div.
+        & .orphaned-image-details-div {
+          display: flex; // We will use flexbox for layout.
+          align-items: center; // We need the filename text to be centered.
+          & mat-checkbox {
+            transform: scale(0.8); // The checkbox needs to be a bit smaller.
+          }
+
+          & span {
+            font-size: 0.6rem; // Make the filename small.
+            text-overflow: ellipsis; // Render any extra text with an ellipsis.
+            white-space: nowrap; // Nowrap white-space is needed for ellipsis.
+            overflow: hidden; // Hidden is needed for ellipsis.
+            width: 1px; // The flexbox mode of shrink: 1, grow: 0 will expand the filename to match the img width.
+            flex: 1 0 auto; // The filename can grow.  Needed with width: 1px;
+          }
+        }
+      }
+    }
+  }
+}

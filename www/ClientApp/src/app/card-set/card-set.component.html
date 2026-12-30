@@ -1,0 +1,98 @@
+<app-sidebar-template>
+  <div sidebar>
+    <app-sidebar-card [routerLink]="['/releases']">
+      <ng-container card-title>
+        Browse Releases
+      </ng-container>
+    </app-sidebar-card>
+    <ng-container *ngIf="cardSet !== null">
+      <app-sidebar-card (click)="onNavigateToRelease()">
+        <ng-container card-title>
+          <div class="release-card">
+            <div>
+              {{cardSet.releaseYear}}
+            </div>
+            <div>
+              {{cardSet.releasePrimaryGenreTitle}}
+            </div>
+            <div>
+              {{cardSet.releaseTitle}}
+            </div>
+          </div>
+        </ng-container>
+      </app-sidebar-card>
+      <app-sidebar-card>
+        <ng-container card-title>
+          <div class="card-set-card">
+            {{cardSet.title}}
+          </div>
+        </ng-container>
+      </app-sidebar-card>
+    </ng-container>
+    <app-sidebar-card>
+      <ng-container card-title>
+        <div>
+          Search Cardsets
+        </div>
+      </ng-container>
+    </app-sidebar-card>
+    <app-sidebar-card>
+      <ng-container card-title>
+        <div>
+          Search Cards
+        </div>
+      </ng-container>
+    </app-sidebar-card>
+    <ng-container *ngIf="isOwner">
+      <app-sidebar-card (click)="onNewClick()">
+        <ng-container card-title>
+          add another card-set
+        </ng-container>
+      </app-sidebar-card>
+      <app-sidebar-card (click)="onDeleteClick()">
+        <ng-container card-title>
+          delete
+        </ng-container>
+      </app-sidebar-card>
+      <app-sidebar-card (click)="onEditClick()">
+        <ng-container card-title>
+          edit
+        </ng-container>
+      </app-sidebar-card>
+    </ng-container>
+  </div>
+  <div main>
+    <ng-container *ngIf="cardSet !== null">
+      <div id="container">
+        <div id="card-set-title">
+          {{cardSet.title.length > 0 ? cardSet.title : "Untitled"}}
+        </div>
+        <ng-template ngFor [ngForOf]="cardSet.cards" let-card>
+          <div id="card">
+            <div id="card-images">
+              <div id="front">
+                <ng-container *ngIf="card.frontFace.defaultFrameIndex !== null">
+                  <img [src]="dataUrls.get(card.frontFace.images[card.frontFace.defaultFrameIndex].id)" [width]="getCardWidth(card)" [height]="getCardHeight(card)" (click)="onCardClick(card)" />
+                </ng-container>
+                <ng-container *ngIf="card.frontFace.defaultFrameIndex === null">
+                  <img [src]="missingBitmapImage" [width]="getCardWidth(card)" [height]="getCardHeight(card)" />
+                </ng-container>
+              </div>
+              <div id="back">
+                <ng-container *ngIf="card.backFace.defaultFrameIndex !== null">
+                  <img [src]="dataUrls.get(card.backFace.images[card.backFace.defaultFrameIndex].id)" [width]="getCardWidth(card)" [height]="getCardHeight(card)" (click)="onCardClick(card)" />
+                </ng-container>
+                <ng-container *ngIf="card.backFace.defaultFrameIndex === null">
+                  <img [src]="missingBitmapImage" [width]="getCardWidth(card)" [height]="getCardHeight(card)" />
+                </ng-container>
+              </div>
+            </div>
+            <div id="card-title">
+              {{card.number}} - {{card.title}}
+            </div>
+          </div>
+        </ng-template>
+      </div>
+    </ng-container>
+  </div>
+  </app-sidebar-template>

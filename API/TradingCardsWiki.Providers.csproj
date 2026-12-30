@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <Nullable>enable</Nullable>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <ApplicationIcon />
+    <StartupObject />
+    <AssemblyName>TradingCardsWiki.API</AssemblyName>
+    <RootNamespace>TradingCardsWiki.API</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Drawing.Common" Version="4.7.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\byMarc.NetStandard2.Library.DataUrl\byMarc.NetStandard2.Library.DataUrl.csproj" />
+    <ProjectReference Include="..\byMarc.NetStandard2.Library.Imaging\byMarc.NetStandard2.Library.Imaging.csproj" />
+    <ProjectReference Include="..\Database\TradingCardsWiki.Database.csproj" />
+    <ProjectReference Include="..\OCR\OCR.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="..\..\..\marc-johnston%2540outlook.com\TradingCardsWiki\API\Release\Releases\Get\" />
+  </ItemGroup>
+
+</Project>

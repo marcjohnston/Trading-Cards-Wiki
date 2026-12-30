@@ -1,0 +1,2360 @@
+<app-sidebar-template>
+  <ng-container sidebar>
+    <app-api-header></app-api-header>
+  </ng-container>
+  <ng-container main>
+    <h1>Trading Cards REST API</h1>
+    <p>TradingCards.wiki is built on an API that is free for all to you.  These services allow you to interface with the website as you see fit.</p>
+    <p>To use the REST API:</p>
+    <ol>
+      <li>Register with your email address to create an account.</li>
+      <li>Authenticate/login using the <a routerLink="/api/accounts">Users Services</a> to receive a JSON Web Token (JWT).</li>
+      <li>Use any additional services as needed.</li>
+    </ol>
+    <div id="resource-summary">
+      Signal-R
+      1. Connect to the hub @ /hub
+      <div id="title-div">
+        <span id="title">
+          API Resource Summary
+        </span>
+        <img (click)="sendPdf()" class="icon" src="/assets/material-icons/print_black_24dp.svg" />
+      </div>
+      <table #apiTable cellpadding="0" cellspacing="0">
+        <thead>
+          <tr>
+            <th class="resource-column">
+              Resource
+            </th>
+            <th class="method-column">
+              HTTP Method
+            </th>
+            <th class="endpoint-column">
+              Endpoint
+            </th>
+            <th class="name-column">
+              Name
+            </th>
+            <th class="description-column">
+              Description
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/cards']">Card Checklists Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/cards/<span class="identifier">&#123;unique-identifier&#125;</span>/checklists
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+              putCardChecklist
+            </td>
+            <td>
+              Puts a personal checklist.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/card-sets']">Card-Sets Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/card-sets
+            </td>
+            <td>
+              searchCardSets
+            </td>
+            <td>
+              Searches and returns summaries of card-sets.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+              postCardSet
+            </td>
+            <td>
+              Creates a new card-set.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/card-sets']">Card-Set</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/card-sets/<span class="identifier">&#123;unique-identifier&#125;</span>
+            </td>
+            <td>
+              getCardSet
+            </td>
+            <td>
+              Searches and returns summaries of card-sets.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+              putCardSet
+            </td>
+            <td>
+              Updates/saves a card-set.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+              deleteCardSet
+            </td>
+            <td>
+              Deletes a card-set.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/cards-sets']">Card-Set Images Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/card-sets/<span class="identifier">&#123;unique-identifier&#125;</span>/images
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+              postImage
+            </td>
+            <td>
+              Add an image to a card-set.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/checklists']">Card-Set Checklists Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/card-sets/<span class="identifier">&#123;unique-identifier&#125;</span>/checklists
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+              putCardSetChecklist
+            </td>
+            <td>
+              Sets the personal checklist.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/card-sizes']">Card Sizes Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/card-sizes
+            </td>
+            <td>
+              searchCardSizes
+            </td>
+            <td>
+              Searches and returns all card-sizes.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+              postCardSize
+            </td>
+            <td>
+              Add a new card size.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/card-sizes']">Card Size</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/card-sizes/<span class="identifier">&#123;unique-identifier&#125;</span>
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+              putCardSize
+            </td>
+            <td>
+              Updates an existing card-size.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+              deleteCardSize
+            </td>
+            <td>
+              Deletes a card-size.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/sessions']">Sessions Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/connections
+            </td>
+            <td>
+              getSessions
+            </td>
+            <td>
+              Retrieves all of the active sessions.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/genres']">Genres Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/genres
+            </td>
+            <td>
+              getGenres
+            </td>
+            <td>
+              Retrieves details about all genres.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+              postGenre
+            </td>
+            <td>
+              Add a new Genre.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/genres']">Genre</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/genres/<span class="identifier">&#123;unique-identifier&#125;</span>
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+              putGenre
+            </td>
+            <td>
+              Updates an existing genre.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+              deleteGenre
+            </td>
+            <td>
+              Deletes an existing genre.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/images']">Image Bitmap</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/images/<span class="identifier">&#123;unique-identifier&#125;</span>/formats/<span class="identifier">&#123;bitmap-format&#125;</span>
+            </td>
+            <td>
+              getImage
+            </td>
+            <td>
+              Renders an image in a specific format directly to the browser.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/images']">Image Details</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/images/<span class="identifier">&#123;unique-identifier&#125;</span>/formats/<span class="identifier">&#123;bitmap-format&#125;</span>/details
+            </td>
+            <td>
+              getImageDetails
+            </td>
+            <td>
+              Retrieves an image in a specific format.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/images']">Image</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/images/<span class="identifier">&#123;unique-identifier&#125;</span>
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+              putImage
+            </td>
+            <td>
+              Copy an image to a different card-set.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/images']">Image Text</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/images/<span class="identifier">&#123;unique-identifier&#125;</span>/text
+            </td>
+            <td>
+              getImageText
+            </td>
+            <td>
+              Retrieves the text in an image using OCR.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/images']">Oriented Image</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/images/<span class="identifier">&#123;unique-identifier&#125;</span>/oriented
+            </td>
+            <td>
+              getOrientedImage
+            </td>
+            <td>
+              Retrieves an oriented image.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/images']">Clockwise Rotated Image</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/images/<span class="identifier">&#123;unique-identifier&#125;</span>/rotated-cw
+            </td>
+            <td>
+              getClockwiseRotatedImage
+            </td>
+            <td>
+              Retrieves a 90 degree clockwise rotated image.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/images']">Counter-Clockwise Rotated Image</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/images/<span class="identifier">&#123;unique-identifier&#125;</span>/rotated-ccw
+            </td>
+            <td>
+              getCounterClockwiseRotatedImage
+            </td>
+            <td>
+              Retrieves a 90 degree counter-clockwise rotated image.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/images']">180 Degree Rotated Image</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/images/<span class="identifier">&#123;unique-identifier&#125;</span>/rotated-180
+            </td>
+            <td>
+              getRotated180Image
+            </td>
+            <td>
+              Retrieves a 180 degree rotated image.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/images']">Raw Image</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/images/<span class="identifier">&#123;unique-identifier&#125;</span>/raw
+            </td>
+            <td>
+              getRawImage
+            </td>
+            <td>
+              Retrieves the original raw image details.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/manufacturers']">Manufacturers Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/manufacturers
+            </td>
+            <td>
+              getManufacturers
+            </td>
+            <td>
+              Retrieves summary details about manufacturers.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+              postManufacturer
+            </td>
+            <td>
+              Adds a new manufacturer.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/manufacturers']">Manufacturer</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/manufacturers/<span class="identifier">&#123;unique-identifier&#125;</span>
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+              putManufacturer
+            </td>
+            <td>
+              Updates a manufacturer.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+              deleteManufacturer
+            </td>
+            <td>
+              Deletes a manufacturer.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/monitors']">Monitors Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/monitors
+            </td>
+            <td>
+              getMonitors
+            </td>
+            <td>
+              Retrieves all of the active monitors across all sessions.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/releases']">Releases Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/releases
+            </td>
+            <td>
+              getReleases
+            </td>
+            <td>
+              Retrieves summary details about releases based on various criteria.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+              postRelease
+            </td>
+            <td>
+              Adds a new release.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/releases']">Release</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/releases/<span class="identifier">&#123;unique-identifier&#125;</span>
+            </td>
+            <td>
+              getRelease
+            </td>
+            <td>
+              Retrieves complete details about a release.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+              putRelease
+            </td>
+            <td>
+              Updates the details of a release.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+              deleteRelease
+            </td>
+            <td>
+              Deletes a release.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/releases']">Release Checklists Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/releases/<span class="identifier">&#123;unique-identifier&#125;</span>/checklists
+            </td>
+            <td>
+              getReleaseChecklists
+            </td>
+            <td>
+              Retrieves all of the personal checklists associated to the release.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/rights']">Rights Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/rights
+            </td>
+            <td>
+              getRights
+            </td>
+            <td>
+              Retrieves details about all system rights.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/roles']">Roles Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/roles
+            </td>
+            <td>
+              getRoles
+            </td>
+            <td>
+              Retrieves details about all of the system roles.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+              postRole
+            </td>
+            <td>
+              Adds a new role to the system.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/roles']">Role</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/roles/<span class="identifier">&#123;name&#125;</span>
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+              putRole
+            </td>
+            <td>
+              Updates a role membership.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+              deleteRole
+            </td>
+            <td>
+              Deletes a role from the system.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/settings']">Settings Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/settings
+            </td>
+            <td>
+              getSettings
+            </td>
+            <td>
+              Retrieves all of the system settings.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/settings']">Setting</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/settings/<span class="identifier">&#123;name&#125;</span>
+            </td>
+            <td>
+              getSetting
+            </td>
+            <td>
+              Retrieves the details about a setting.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+              putSetting
+            </td>
+            <td>
+              Updates a setting.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/status']">Status</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/status
+            </td>
+            <td>
+              getStatus
+            </td>
+            <td>
+              Retrieves the status of the site.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+              putStatus
+            </td>
+            <td>
+              Updates the status of the site.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/notices']">Notices Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/notices
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+              postNotice
+            </td>
+            <td>
+              Adds a notice to the system
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/accounts']">Accounts Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/accounts
+            </td>
+            <td>
+              getUsers
+            </td>
+            <td>
+              Retrieves account details.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+              postUser
+            </td>
+            <td>
+              Registers a new account.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/accounts']">Account</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/accounts/<span class="identifier">&#123;email-address&#125;</span>
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+              deleteAccount
+            </td>
+            <td>
+              Deletes an account.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/accounts']">Account Outbox Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/accounts/<span class="identifier">&#123;email-address&#125;</span>/outbox
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+              postEmail
+            </td>
+            <td>
+              Sends a test email to an account.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/accounts']">Account Password</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/accounts/<span class="identifier">&#123;email-address&#125;</span>/password
+            </td>
+            <td>
+              getAccountRecoveryToken
+            </td>
+            <td>
+              Sends a password recovery token to an account.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+              resetPassword
+            </td>
+            <td>
+              Resets an account password using a recovery token.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+              changePassword
+            </td>
+            <td>
+              Changes an account password.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/accounts']">Account Roles Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/accounts/<span class="identifier">&#123;email-address&#125;</span>/roles
+            </td>
+            <td>
+              getUserRoles
+            </td>
+            <td>
+              Returns details about all of the roles associated to an account.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+              postUserRoles
+            </td>
+            <td>
+              Adds roles to an account.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/accounts']">Account Rights Collection</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/accounts/<span class="identifier">&#123;emailAddress&#125;</span>/rights
+            </td>
+            <td>
+              getUserRights
+            </td>
+            <td>
+              Returns details about all of the rights associated to an account.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+              putUserRights
+            </td>
+            <td>
+              Updates the rights associated to an account.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/accounts']">Account Authentication</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/accounts/<span class="identifier">&#123;email-address&#125;</span>/authentication
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+              login
+            </td>
+            <td>
+              Log into an account.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <td rowspan="0" class="resource-column">
+              <a [routerLink]="['/api/accounts']">Account Verification</a>
+            </td>
+            <td class="method-column">
+              GET
+            </td>
+            <td rowspan="0" class="endpoint-column">
+              /api/accounts/<span class="identifier">&#123;email-address&#125;</span>/verification
+            </td>
+            <td>
+              getAccountVerification
+            </td>
+            <td>
+              Sends a verification email to an account.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              POST
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PUT
+            </td>
+            <td>
+              confirmAccount
+            </td>
+            <td>
+              Confirms an account email address.
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              DELETE
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td class="method-column">
+              PATCH
+            </td>
+            <td>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+        <!--
+          <tbody>
+            <tr>
+              <td>
+                <a [routerLink]="['/api/']">* Collection</a>
+              </td>
+              <td>
+                GET
+              </td>
+              <td>
+              </td>
+              <td>
+              </td>
+              <td>
+              </td>
+            </tr>
+            <tr>
+              <td>
+              </td>
+              <td>
+                POST
+              </td>
+              <td>
+              </td>
+              <td>
+              </td>
+              <td>
+              </td>
+            </tr>
+            <tr>
+              <td>
+              </td>
+              <td>
+                PUT
+              </td>
+              <td>
+              </td>
+              <td>
+              </td>
+              <td>
+              </td>
+            </tr>
+            <tr>
+              <td>
+              </td>
+              <td>
+                DELETE
+              </td>
+              <td>
+              </td>
+              <td>
+              </td>
+              <td>
+              </td>
+            </tr>
+            <tr>
+              <td>
+              </td>
+              <td>
+                PATCH
+              </td>
+              <td>
+              </td>
+              <td>
+              </td>
+              <td>
+              </td>
+            </tr>
+          </tbody>
+    -->
+      </table>
+    </div>
+  </ng-container>
+</app-sidebar-template>

@@ -1,0 +1,31 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+  <div id="title-bar" cdkDrag cdkDragRootElement=".cdk-overlay-pane">
+    <img class="icon" src="/assets/material-icons/zoom_out_map-24px.svg" cdkDragHandle />
+    <span>
+      Add New Card-Size
+    </span>
+    <span></span>
+  </div>
+  <div id="main-content">
+    <mat-form-field>
+      <input matInput
+              formControlName="title"
+              placeholder="Title" />
+    </mat-form-field>
+    <mat-form-field>
+      <input matInput
+              formControlName="widthInInches"
+              placeholder="Width (in inches)" />
+    </mat-form-field>
+    <mat-form-field>
+      <input matInput
+              formControlName="heightInInches"
+              placeholder="Height (in inches)" />
+    </mat-form-field>
+  </div>
+  <div id="buttons-bar">
+    <span></span>
+    <button mat-button type="submit" id="save-button">{{buttonName}}</button>
+    <button mat-button type="button" id="cancel-button" (click)="onCancelClick()">Cancel</button>
+  </div>
+</form>

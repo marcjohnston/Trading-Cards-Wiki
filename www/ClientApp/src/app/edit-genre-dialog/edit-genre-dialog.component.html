@@ -1,0 +1,15 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+  <div id="dialog-div">
+    <div id="form-div">
+      <mat-form-field>
+        <input matInput
+               formControlName="title"
+               placeholder="Title" />
+      </mat-form-field>
+    </div>
+    <div id="buttons-div">
+      <button mat-button type="submit" id="save-button">{{buttonName}}</button>
+      <button mat-button type="button" id="cancel-button" (click)="onCancelClick()">Cancel</button>
+    </div>
+  </div>
+</form>

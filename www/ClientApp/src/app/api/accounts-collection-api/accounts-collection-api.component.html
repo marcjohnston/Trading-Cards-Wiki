@@ -1,0 +1,155 @@
+<app-api-template>
+  <ng-container title>
+    Accounts Collection Resource
+  </ng-container>
+  <ng-container description>
+    Directory of all accounts.
+  </ng-container>
+  <ng-container url>
+    /api/account
+  </ng-container>
+  <ng-container get-description>
+    GET Search and retrieve accounts.
+  </ng-container>
+  <ng-container get-return-json>
+    <table>
+      <tr>
+        <td class="json">
+          [
+        </td>
+        <td>
+        </td>
+      </tr>
+      <tr>
+        <td class="json">
+          &nbsp;&nbsp;&#123;
+        </td>
+        <td>
+        </td>
+      </tr>
+      <tr>
+        <td class="json">
+          &nbsp;&nbsp;&nbsp;&nbsp;"emailAddress": "string",
+        </td>
+        <td>
+          Returns the email address associated to the account.
+        </td>
+      </tr>
+      <tr>
+        <td class="json">
+          &nbsp;&nbsp;&nbsp;&nbsp;"emailConfirmed": true,
+        </td>
+        <td>
+          Returns true, if the account email address was verified; false, otherwise.
+        </td>
+      </tr>
+      <tr>
+        <td class="json">
+          &nbsp;&nbsp;&nbsp;&nbsp;"lockedOutEnabled": true,
+        </td>
+        <td>
+          Returns true, if the account is locked-out; false, otherwise.
+        </td>
+      </tr>
+      <tr>
+        <td class="json">
+          &nbsp;&nbsp;&nbsp;&nbsp;"lockedOutEnd": "yyyy-MM-ddThh:mm:ss.fffZ",
+        </td>
+        <td>
+          Returns the date and time, in UTC, for when the account lockout ends.  A value in the past means the account is not locked out.
+        </td>
+      </tr>
+      <tr>
+        <td class="json">
+          &nbsp;&nbsp;&nbsp;&nbsp;"roles": [
+        </td>
+        <td>
+          Returns the roles for which the account belongs to.
+        </td>
+      </tr>
+      <tr>
+        <td class="json">
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"string"
+        </td>
+        <td>
+          The name of the role.
+        </td>
+      </tr>
+      <tr>
+        <td class="json">
+          &nbsp;&nbsp;&nbsp;&nbsp;],
+        </td>
+        <td>
+        </td>
+      </tr>
+      <tr>
+        <td class="json">
+          &nbsp;&nbsp;&nbsp;&nbsp;"rights": [
+        </td>
+        <td>
+          Returns additional rights manually added to the account.
+        </td>
+      </tr>
+      <tr>
+        <td class="json">
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"string"
+        </td>
+        <td>
+          The name of the right.
+        </td>
+      </tr>
+      <tr>
+        <td class="json">
+          &nbsp;&nbsp;&nbsp;&nbsp;],
+        </td>
+        <td>
+        </td>
+      </tr>
+      <tr>
+        <td class="json">
+          &nbsp;&nbsp;&nbsp;&nbsp;"roleRights": [
+        </td>
+        <td>
+          Returns all of the rights automatically assigned to the account via the assigned roles.
+        </td>
+      </tr>
+      <tr>
+        <td class="json">
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"string"
+        </td>
+        <td>
+          The name of the right.
+        </td>
+      </tr>
+      <tr>
+        <td class="json">
+          &nbsp;&nbsp;&nbsp;&nbsp;],
+        </td>
+        <td>
+        </td>
+      </tr>
+      <tr>
+        <td class="json">
+          &nbsp;&nbsp;&nbsp;&nbsp;"userName": "string"
+        </td>
+        <td>
+          Returns the username assigned to the account.
+        </td>
+      </tr>
+      <tr>
+        <td class="json">
+          &nbsp;&nbsp;&#125;
+        </td>
+        <td>
+        </td>
+      </tr>
+      <tr>
+        <td class="json">
+          ]
+        </td>
+        <td>
+        </td>
+      </tr>
+    </table>
+  </ng-container>
+</app-api-template>

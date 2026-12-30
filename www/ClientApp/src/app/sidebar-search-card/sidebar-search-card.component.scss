@@ -1,0 +1,14 @@
+#search-container {
+  display: flex;
+  align-items: center;
+
+  & .hide {
+    display: none;
+  }
+
+  & input {
+    flex-grow: 1;
+    border: 0;
+    height: 2rem;
+  }
+}

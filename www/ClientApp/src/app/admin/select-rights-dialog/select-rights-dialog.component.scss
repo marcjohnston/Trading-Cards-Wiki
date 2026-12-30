@@ -1,0 +1,52 @@
+::ng-deep th.mat-header-cell:first-of-type, td.mat-cell:first-of-type, td.mat-footer-cell:first-of-type {
+  padding: 0; // We want this table to have no left padding.
+}
+
+::ng-deep th.mat-header-cell, td.mat-cell, td.mat-footer-cell { 
+  padding-left: 10px; // We need to introduce a bit of padding for the cells.
+  padding-right: 10px;
+}
+
+#container {
+  display: flex; // The title div is on top of the form.
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%; // We will use the entire dialog height.
+
+  & #title-bar {
+    background-color: lightgray;
+    display: flex; // Use flex to render the drag handle and the title.
+    justify-content: space-between; // We use the extra empty span and this justification to get the title centered.
+    align-items: center; // Vertically align the items to the center.
+  }
+
+  & form {
+    display: flex; // We will place the div for the table of users on top of the div for the buttons.
+    flex-direction: column;
+    flex-grow: 1; // Allow the form to grow as needed to consume any remaining space.
+    overflow-y: hidden; // If the table overflows, clip it.
+    & #table-container {
+      width: 100%; // The table container needs to consume the full width.
+      flex-grow: 1; // The table container needs to grow to consume the full height.
+      overflow-y: scroll;
+
+      & table {
+        width: 100%;
+
+        .highlight {
+          background-color: yellow;
+        }
+
+        [mat-row]:hover {
+          background-color: yellow;
+        }
+      }
+    }
+
+    & #buttons-div {
+      display: flex; // We will use flex to place the buttons in a row.
+      align-self: flex-end; // Buttons aligned to the right.
+      align-items: flex-end; // Buttons aligned to the bottom.
+    }
+  }
+}

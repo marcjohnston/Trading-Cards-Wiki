@@ -1,0 +1,74 @@
+<app-sidebar-template>
+  <ng-container sidebar>
+    <app-sidebar-card>
+      <ng-container card-title>
+        Browse Releases
+      </ng-container>
+    </app-sidebar-card>
+    <app-sidebar-card [routerLink]="['/genres']">
+      <ng-container card-title>
+        Browse Genres
+      </ng-container>
+    </app-sidebar-card>
+    <app-sidebar-card [routerLink]="['/manufacturers']">
+      <ng-container card-title>
+        Browse Manufacturers
+      </ng-container>
+    </app-sidebar-card>
+    <app-sidebar-card [routerLink]="['/card-sizes']">
+      <ng-container card-title>
+        Browse Card-Sizes
+      </ng-container>
+    </app-sidebar-card>
+    <ng-container *ngIf="canAddNew">
+      <hr />
+      <app-sidebar-card (click)="onNewClick()">
+        <ng-container card-title>
+          add new release
+        </ng-container>
+      </app-sidebar-card>
+    </ng-container>
+  </ng-container>
+  <ng-container main>
+    <table mat-table [dataSource]="filteredReleases">
+      <ng-container matColumnDef="year">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-filter-select title="Year" [(items)]="yearFilterItems" (opened)="onYearFilterOpened()" (closed)="onYearFilterClosed()"></app-filter-select>
+        </th>
+        <td mat-cell *matCellDef="let release">{{release.year}}</td>
+      </ng-container>
+      <ng-container matColumnDef="manufacturer">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-filter-select title="Manufacturer" [(items)]="manufacturerFilterItems" (opened)="onManufacturerFilterOpened()" (closed)="onManufacturerFilterClosed()"></app-filter-select>
+        </th>
+        <td mat-cell *matCellDef="let release">{{release.manufacturer?.name}}</td>
+      </ng-container>
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-filter-select title="Title" [(items)]="titleFilterItems" (opened)="onTitleFilterOpened()" (closed)="onTitleFilterClosed()"></app-filter-select>
+        </th>
+        <td mat-cell *matCellDef="let release">{{release.title}}</td>
+      </ng-container>
+      <ng-container matColumnDef="cardSetCount">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-filter-select title="# Card-sets"></app-filter-select>
+        </th>
+        <td mat-cell *matCellDef="let release">{{release.cardSetCount}}</td>
+      </ng-container>
+      <ng-container matColumnDef="cardCount">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-filter-select title="# Cards"></app-filter-select>
+        </th>
+        <td mat-cell *matCellDef="let release">{{release.cardCount}}</td>
+      </ng-container>
+      <ng-container matColumnDef="imageCount">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-filter-select title="# Images"></app-filter-select>
+        </th>
+        <td mat-cell *matCellDef="let release">{{release.imageCount}}</td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let release; columns: displayedColumns;" (click)="onRowClick(release.id)"></tr>
+    </table>
+  </ng-container>
+</app-sidebar-template>

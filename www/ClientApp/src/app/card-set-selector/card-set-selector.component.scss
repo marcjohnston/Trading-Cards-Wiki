@@ -1,0 +1,12 @@
+table {
+  width: 100%; // The card-sets table will span the full width.
+
+  & .mat-row-selected {
+    background-color: yellow;
+  }
+
+  & [mat-row]:hover {
+    background-color: yellow;
+    cursor: pointer;
+  }
+}

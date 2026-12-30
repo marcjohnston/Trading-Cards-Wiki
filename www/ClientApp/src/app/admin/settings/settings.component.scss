@@ -1,0 +1,29 @@
+.hide {
+  display: none;
+}
+
+table {
+  width: 100%;
+
+  & [mat-cell] {
+    vertical-align: top;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  & th:not(:first-child), & td:not(:first-child) {
+    padding-left: 10px;
+  }
+
+  & .value-column {
+    overflow-wrap: anywhere;
+  }
+
+  .highlight {
+    background-color: yellow;
+  }
+
+  [mat-row]:hover {
+    background-color: yellow;
+  }
+}

@@ -1,0 +1,21 @@
+<app-sidebar-template>
+  <ng-container sidebar>
+    <app-admin-header></app-admin-header>
+    <hr />
+    <ng-container *ngIf="siteStatus !== null">
+      <app-sidebar-card (click)="onSaveClick()">
+        <ng-container card-title>
+          save
+        </ng-container>
+      </app-sidebar-card>
+    </ng-container>
+  </ng-container>
+  <ng-container main>
+    Site Status
+    <mat-radio-group aria-label="Site Status Options" [(ngModel)]="siteStatus">
+      <mat-radio-button value="0">Administration Only</mat-radio-button>
+      <mat-radio-button value="1">Public/Open</mat-radio-button>
+      <mat-radio-button value="2">Read-Only</mat-radio-button>
+    </mat-radio-group>
+  </ng-container>
+</app-sidebar-template>

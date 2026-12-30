@@ -1,0 +1,78 @@
+@import "~src/global-styles/variables.scss";
+
+#container {
+  display: flex; // We will render the side-bar and the main-content horizontally using Flexbox.
+
+  & #sidebar-trigger {
+    @media (max-width: 767px) { // The sidebar trigger is only rendered on small displays
+      display: block;
+      position: absolute;
+      right: 0;
+    }
+
+    @media (min-width: 768px) { // Do not render the sidebar trigger in the sidebar on large displays
+      display: none;
+    }
+  }
+
+  & .sidebar-open {
+    display: block;
+
+    @media (max-width: 767px) {
+      width: 100%;
+      z-index: 99; // We need the div to be on top of the screen.
+      background-color: white;
+      position: absolute;
+    }
+
+    @media (min-width: 768px) {
+      width: 280px;
+    }
+  }
+
+  & .sidebar-closed {
+    display: none;
+  }
+
+  & #sidebar {
+    height: 100%; // We need the side-bar to use the full height.
+    overflow-x: hidden; // When the sidebar is closed, hide the overflow.
+
+    & #logo {
+      width: 210px;
+      height: $header-height; // The logo should render with the same height as the header.
+      display: flex; // Use flexbox to align the text within the logo container.
+      justify-content: center; // Flexbox justify horizontally.
+      align-items: center; // Flexbox align vertically.
+      font-size: 1.5rem;
+    }
+  }
+
+  & #main-content {
+    width: 100%; // The main content needs to be 100% of of the width of the parent container.
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    border-left: $side-bar-border;
+
+    & app-header {
+      width: 100%; // We need the width to be 100%.
+      height: $header-height;
+      background-color: lightgray;
+      z-index: 1; // The header needs to be placed above the content otherwise it appears the content window will scroll over it.
+    }
+
+    & #content {
+      padding-left: 15px; // Add padding to the left to keep the content off of the sidebar.
+      padding-right: 15px; // Add padding to the right to keep the content off of the right edge.
+      padding-bottom: 15px; // Add padding to the bottom to keep the table off of the footer.
+      flex: 1 0 auto; // Flexbox, allow this div to grow to fill all of the remaining space to push the footer to the bottom.
+    }
+
+    & app-footer { // The footer is rendered at the bottom.  The height of the footer is determined by the component.
+      border-top: $footer-top-border; // We want the footer to render a line on top.
+      padding-top: 5px; // We need some space between the bottom of the main-div and the footer so that the line doesn't join.
+    }
+  }
+}

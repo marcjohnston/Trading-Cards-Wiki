@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>byMarc.snk</AssemblyOriginatorKeyFile>
+    <RootNamespace>byMarc.NetStandard2.Library</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="DualDictionary.vb" />
+  </ItemGroup>
+
+</Project>

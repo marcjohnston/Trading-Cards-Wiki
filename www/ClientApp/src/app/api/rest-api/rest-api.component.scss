@@ -1,0 +1,43 @@
+#title-div {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+
+  & #title {
+    font-size: 18pt;
+    font-weight: bold;
+  }
+
+  img {
+    align-self: flex-end;
+  }
+}
+
+table {
+  border: 1px solid black;
+  width: 100%;
+
+  & thead .resource-column,
+  & thead .method-column,
+  & thead .endpoint-column,
+  & thead .name-column,
+  & thead .description-column {
+    text-align: left; // Left justified column headers
+  }
+
+  & tbody .method-column {
+    font-weight: bold; // HTTP Methods should be bold
+  }
+
+  & .identifier {
+    font-style: italic; // Identifiers should show as italic.
+  }
+
+  & tbody:nth-child(2n+2) {
+    background-color: rgb(204, 204, 204); // Alternate background color.
+  }
+
+  & td {
+    vertical-align: top; // Align all cell data to the top.
+  }
+}

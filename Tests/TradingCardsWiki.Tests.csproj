@@ -1,0 +1,61 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <NoWarn>$(NoWarn);NU1605</NoWarn>
+
+    <IsPackable>false</IsPackable>
+
+    <AssemblyName>TradingCardsWiki.Tests</AssemblyName>
+
+    <RootNamespace>TradingCardsWiki.Tests</RootNamespace>
+
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="appsettings.Development.json" />
+    <None Remove="appsettings.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="appsettings.Development.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="3.1.21" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="3.1.6" />
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="3.1.6" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="3.1.6" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="3.1.6" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="3.1.6" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="16.7.0" />
+    <PackageReference Include="Moq" Version="4.16.1" />
+    <PackageReference Include="MSTest.TestAdapter" Version="2.1.2" />
+    <PackageReference Include="MSTest.TestFramework" Version="2.1.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\API\TradingCardsWiki.Providers.csproj" />
+    <ProjectReference Include="..\Database\TradingCardsWiki.Database.csproj" />
+    <ProjectReference Include="..\TradingCardsWiki.Api.Client.Extensions\TradingCardsWiki.Api.AdministrativeClient.csproj" />
+    <ProjectReference Include="..\TradingCardsWiki.Api.Client\TradingCardsWiki.Api.Client.csproj" />
+    <ProjectReference Include="..\TradingCardsWiki.Api.Models\TradingCardsWiki.Api.Models.csproj" />
+    <ProjectReference Include="..\www\TradingCardsWiki.www.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="TradingCardsWiki.OCR">
+      <HintPath>..\OCR\bin\Debug\netcoreapp3.1\TradingCardsWiki.OCR.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,12 @@
+@import "~src/global-styles/variables.scss";
+
+header {
+  display: flex; // We will use flexbox layout to render the children.
+  height: 100%; // We need the header to use the full height of the parent.
+  align-items: center; // Flexbox center the items vertically.
+  justify-content: space-between;
+
+  & span {
+    flex: 1;
+  }
+}

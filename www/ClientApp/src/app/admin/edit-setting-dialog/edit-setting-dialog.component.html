@@ -1,0 +1,75 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+  <div id="dialog-div">
+    <div id="form-div">
+      <mat-form-field id="name">
+        <input matInput
+               formControlName="name"
+               placeholder="Name" />
+      </mat-form-field>
+      <mat-form-field id="short-description">
+        <input matInput
+               formControlName="shortDescription"
+               placeholder="Short Description" />
+      </mat-form-field>
+      <mat-form-field id="long-description">
+        <textarea matInput
+                  formControlName="longDescription"
+                  placeholder="Long Description">    
+        </textarea>
+      </mat-form-field>
+      <mat-select formControlName="dataType" placeholder="Data Type" panelClass="mat-select-panel-class" id="data-type">
+        <ng-container *ngFor="let settingDataTypeEnumKey of settingDataTypeEnumKeys">
+          <mat-option [value]="settingDataTypeEnum[settingDataTypeEnumKey]">
+            {{settingDataTypeEnumKey}}
+          </mat-option>
+        </ng-container>
+      </mat-select>
+      <ng-container *ngIf="formGroup.dataType.value === settingDataTypeEnum.integer" id="int-value">
+        <mat-form-field>
+          <input matInput
+                 formControlName="intValue"
+                 placeholder="Value" />
+        </mat-form-field>
+      </ng-container>
+      <ng-container *ngIf="formGroup.dataType.value === settingDataTypeEnum.dateTime" id="date-time-value">
+        <mat-form-field>
+          <input matInput
+                 formControlName="dateTimeValue"
+                 placeholder="Value" />
+        </mat-form-field>
+      </ng-container>
+      <ng-container *ngIf="formGroup.dataType.value === settingDataTypeEnum.string" id="string-value">
+        <mat-form-field>
+          <input matInput
+                 formControlName="stringValue"
+                 placeholder="Value" />
+        </mat-form-field>
+      </ng-container>
+      <ng-container *ngIf="formGroup.dataType.value === settingDataTypeEnum.bit" id="bit-value">
+        <mat-form-field>
+          <input matInput
+                 formControlName="bitValue"
+                 placeholder="Value" />
+        </mat-form-field>
+      </ng-container>
+      <ng-container *ngIf="formGroup.dataType.value === settingDataTypeEnum.float" id="float-value">
+        <mat-form-field>
+          <input matInput
+                 formControlName="floatValue"
+                 placeholder="Value" />
+        </mat-form-field>
+      </ng-container>
+      <ng-container *ngIf="formGroup.dataType.value === settingDataTypeEnum.binary" id="binary-value">
+        <mat-form-field>
+          <input matInput
+                 formControlName="binaryValue"
+                 placeholder="Value" />
+        </mat-form-field>
+      </ng-container>
+    </div>
+    <div id="buttons-div">
+      <button mat-button type="submit" id="save-button">{{buttonName}}</button>
+      <button mat-button type="button" id="cancel-button" (click)="onCancelClick()">Cancel</button>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,9 @@
+<app-sidebar-card>
+  <ng-container card-title>
+    <div id="search-container">
+      <img src="/assets/material-icons/search-24px.svg" />
+      <input matInput id="search" placeholder="search" [(ngModel)]="searchText" (ngModelChange)="onSearchTextChange()" />
+      <img src="/assets/material-icons/close-24px.svg" [ngClass]="{'hide': searchText?.length === 0}" (click)="searchText=''" />
+    </div>
+  </ng-container>
+</app-sidebar-card>

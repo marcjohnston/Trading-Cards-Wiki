@@ -1,0 +1,7 @@
+<div>
+  <canvas #canvas [width]="canvasWidth" [height]="canvasHeight" (mousedown)="onMouseDown($event)" (mouseup)="onMouseUp($event)" (mousemove)="onMouseMove($event)"></canvas>
+</div>
+<mat-slider (input)="onRotateY($event.value)" [value]="0" [min]="-3.14" [max]="3.14" [step]="0.01"></mat-slider>{{yRotation}}
+<mat-slider (input)="onZoom($event.value)" [value]="0" [min]="minCameraDistance" [max]="maxCameraDistance" [step]="1"></mat-slider>{{zoom}}
+
+

@@ -1,0 +1,101 @@
+<app-sidebar-template>
+  <ng-container sidebar>
+    <app-admin-header></app-admin-header>
+    <ng-container *ngIf="selectedAccount !== null">
+      <hr />
+      <app-sidebar-card (click)="onEditRightsClick()">
+        <ng-container card-title>
+          add/remove rights
+        </ng-container>
+      </app-sidebar-card>
+      <app-sidebar-card (click)="onEditRolesClick()">
+        <ng-container card-title>
+          add/remove roles
+        </ng-container>
+      </app-sidebar-card>
+      <app-sidebar-card (click)="onDeleteClick()">
+        <ng-container card-title>
+          delete
+        </ng-container>
+      </app-sidebar-card>
+      <app-sidebar-card (click)="onLockClick()">
+        <ng-container card-title>
+          lock
+        </ng-container>
+      </app-sidebar-card>
+      <app-sidebar-card (click)="onUnlockClick()">
+        <ng-container card-title>
+          unlock
+        </ng-container>
+      </app-sidebar-card>
+      <app-sidebar-card (click)="onChangePasswordClick()">
+        <ng-container card-title>
+          change password
+        </ng-container>
+      </app-sidebar-card>
+    </ng-container>
+  </ng-container>
+  <ng-container main>
+    <ng-template ngFor [ngForOf]="messages" let-message>
+      <div>{{message}}</div>
+    </ng-template>
+    <table mat-table [dataSource]="accounts">
+      <ng-container matColumnDef="emailAddress">
+        <th mat-header-cell *matHeaderCellDef>
+          Email Address
+        </th>
+        <td mat-cell *matCellDef="let account">{{account.emailAddress}}</td>
+      </ng-container>
+      <ng-container matColumnDef="emailConfirmed">
+        <th mat-header-cell *matHeaderCellDef>
+          Email Confirmed
+        </th>
+        <td mat-cell *matCellDef="let account">{{account.emailConfirmed}}</td>
+      </ng-container>
+      <ng-container matColumnDef="lockedOutEnabled">
+        <th mat-header-cell *matHeaderCellDef>
+          Locked Out Enabled
+        </th>
+        <td mat-cell *matCellDef="let account">{{account.lockedOutEnabled}}</td>
+      </ng-container>
+      <ng-container matColumnDef="lockedOutEnd">
+        <th mat-header-cell *matHeaderCellDef>
+          Locked Out End
+        </th>
+        <td mat-cell *matCellDef="let account">{{account.lockedOutEnd}}</td>
+      </ng-container>
+      <ng-container matColumnDef="roles">
+        <th mat-header-cell *matHeaderCellDef>
+          Roles
+        </th>
+        <td mat-cell *matCellDef="let account">
+          <ng-template ngFor [ngForOf]="account.roles" let-role>
+            <div>{{role}}</div>
+          </ng-template>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="roleRights">
+        <th mat-header-cell *matHeaderCellDef>
+          Role Rights
+        </th>
+        <td mat-cell *matCellDef="let account">
+          <ng-template ngFor [ngForOf]="account.roleRights" let-roleRight>
+            <div>{{roleRight}}</div>
+          </ng-template>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="rights">
+        <th mat-header-cell *matHeaderCellDef>
+          Account Rights
+        </th>
+        <td mat-cell *matCellDef="let account">
+          <ng-template ngFor [ngForOf]="account.rights" let-right>
+            <div>{{right}}</div>
+          </ng-template>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let account; columns: displayedColumns" (click)="onRowClick(account)" [ngClass]="{'highlight': account === selectedAccount}"></tr>
+    </table>
+  </ng-container>
+</app-sidebar-template>

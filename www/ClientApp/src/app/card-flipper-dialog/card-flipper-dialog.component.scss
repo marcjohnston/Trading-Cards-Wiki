@@ -1,0 +1,31 @@
+#container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+
+  & #title-bar {
+    background-color: lightgray;
+    display: flex; // Use flex to render the drag handle and the title.
+    justify-content: space-between; // We use the extra empty span and this justification to get the title centered.
+    align-items: center; // Vertically align the items to the center.
+  }
+
+  & #canvas-div {
+    flex-grow: 1; // This canvas div needs to fill the remaining height.
+    overflow: scroll; // Force the canvas div to show scroll bars for panning.
+
+    & canvas {
+      width: 100%; // Allow the canvas to consume the full width of the div.
+      height: 100%; // Allow the canvas to consume the full height of the div.
+    }
+  }
+
+  & #buttons-bar {
+    display: flex; // Use flex to render the drag handle and the title.
+
+    & span {
+      flex-grow: 1; // We added this span to force the button to the right margin.
+    }
+  }
+}

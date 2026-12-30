@@ -1,0 +1,10 @@
+html, body {
+  min-height: 100%; // We want our SPA to use the entire screen.
+}
+
+body {
+  margin: 0; // The default body has a margin around it.  We do not want it.
+  font-family: "Open Sans", "Helvetica Neue", sans-serif; // This is the default font for the entire site.
+  font-size: 10pt; // We are setting the 1rem font-size equal to 10pt.
+  line-height: 16px;
+}

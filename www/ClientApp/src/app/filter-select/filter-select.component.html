@@ -1,0 +1,18 @@
+<div id="container">
+  <div id="panel" [ngClass]="{'hide': !isOpen}" #panel>
+    <mat-checkbox (change)="onSelectAll($event.checked)" [checked]="allChecked" [indeterminate]="someButNotAllChecked">Select All</mat-checkbox>
+    <ng-template ngFor [ngForOf]="filterItems" let-item>
+      <mat-checkbox [(ngModel)]="item.selected" (ngModelChange)="onSelectItemChanged()">{{item.title}}</mat-checkbox>
+    </ng-template>
+    <div class="buttons">
+      <button (click)="ok()" [disabled]="!someButNotAllChecked && !allChecked">Ok</button>
+      <button (click)="cancel()">Cancel</button>
+    </div>
+  </div>
+  <span>{{title}}</span>
+  <div #trigger id="trigger" (click)="onTriggerClick()">
+    <img class="filtered" src="./assets/material-icons/filter_alt-24px.svg" [ngClass]="{'hide' : isOpen || unfiltered}" />
+    <img class="unfiltered" src="./assets/material-icons/arrow_drop_down-24px.svg" [ngClass]="{'hide' : isOpen || !unfiltered}" />
+    <img class="unfiltered" src="./assets/material-icons/arrow_drop_up-24px.svg" [ngClass]="{'hide' : !isOpen}" />
+  </div>
+</div>

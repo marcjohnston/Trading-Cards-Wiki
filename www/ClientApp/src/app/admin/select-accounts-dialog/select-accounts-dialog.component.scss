@@ -1,0 +1,39 @@
+#container {
+  display: flex; // The title div is on top of the form.
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+
+  & #title-bar {
+    background-color: lightgray;
+    display: flex; // Use flex to render the drag handle and the title.
+    justify-content: space-between; // We use the extra empty span and this justification to get the title centered.
+    align-items: center; // Vertically align the items to the center.
+  }
+
+  & form {
+    display: flex; // We will place the table of users on top of the buttons.
+    flex-direction: column;
+    flex-grow: 1; // Allow the table form to grow as needed.
+    height: 100%;
+
+    & table {
+      width: 100%;
+      flex-grow: 1; // Allow the table to grow as needed.
+
+      .highlight {
+        background-color: yellow;
+      }
+
+      [mat-row]:hover {
+        background-color: yellow;
+      }
+    }
+
+    #buttons-div {
+      display: flex;
+      align-self: flex-end; // Buttons aligned to the right.
+      align-items: flex-end; // Buttons aligned to the bottom.
+    }
+  }
+}

@@ -1,0 +1,32 @@
+#card {
+  box-shadow: inset 0px 2px 1px -1px rgba(0, 0, 0, 0.2), 0px 1px 1px 0px rgba(0, 0, 0, 0.14), 0px 1px 3px 0px rgba(0, 0, 0, 0.12); 
+  border-radius: 6px;
+  margin: 3px; // We need a margin all around the button so that the shadow appears properly.
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+
+  & .hide {
+    display: none !important;
+  }
+
+  & #header {
+    display: flex;
+    flex-direction: column;
+    min-height: 3rem;
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  & #header:hover {
+    background-color: yellow; // Use a yellow background when hovering.
+  }
+
+  & #content {
+    margin: 0px 16px 16px 16px;
+    display: flex; // Render each button using flexbox.
+    flex-direction: column;
+  }
+}

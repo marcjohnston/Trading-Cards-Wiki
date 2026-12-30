@@ -1,0 +1,22 @@
+<app-sidebar-template>
+  <ng-container sidebar>
+    <app-admin-header></app-admin-header>
+  </ng-container>
+  <ng-container main>
+    <div id="title">
+      Json Web Token
+    </div>
+    <table mat-table [dataSource]="claims">
+      <ng-container matColumnDef="key">
+        <th mat-header-cell *matHeaderCellDef class="key-column">Key</th>
+        <td mat-cell *matCellDef="let claim" class="key-column">{{claim.key}}</td>
+      </ng-container>
+      <ng-container matColumnDef="value">
+        <th mat-header-cell *matHeaderCellDef class="value-column">Value</th>
+        <td mat-cell *matCellDef="let claim" class="value-column">{{claim.value}}</td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let claim; columns: displayedColumns;"></tr>
+    </table>
+  </ng-container>
+</app-sidebar-template>

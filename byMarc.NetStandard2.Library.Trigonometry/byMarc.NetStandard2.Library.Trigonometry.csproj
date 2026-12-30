@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>byMarc.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Angle.vb" />
+    <None Remove="Degrees.vb" />
+    <None Remove="Radians.vb" />
+    <None Remove="TrignometricFunctionEnum.vb" />
+    <None Remove="Trignometry.vb" />
+  </ItemGroup>
+
+</Project>

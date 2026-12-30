@@ -1,0 +1,18 @@
+﻿namespace TradingCardsWiki.Api.Models
+{
+  /// <summary>
+  /// Returns details about a manufacturer.
+  /// </summary>
+  public class GetManufacturerDetails
+  {
+    /// <summary>
+    /// Returns the manufacturer ID.
+    /// </summary>
+    public int Id { get; set; }
+
+    /// <summary>
+    /// Returns the name of the manufacturer.
+    /// </summary>
+    public string Name { get; set; } = string.Empty;
+  }
+}

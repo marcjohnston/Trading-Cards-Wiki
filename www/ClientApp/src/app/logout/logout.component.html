@@ -1,0 +1,30 @@
+<app-sidebar-template>
+  <ng-container sidebar>
+    <app-sidebar-card [routerLink]="['/releases']">
+      <ng-container card-title>
+        <div class="toc-card">
+          Browse Releases
+        </div>
+      </ng-container>
+    </app-sidebar-card>
+    <app-sidebar-card disabled>
+      <ng-container card-title>
+        Browse Genres
+      </ng-container>
+    </app-sidebar-card>
+    <app-sidebar-card [routerLink]="['/manufacturers']">
+      <ng-container card-title>
+        Browse Manufacturers
+      </ng-container>
+    </app-sidebar-card>
+    <app-sidebar-card [routerLink]="['/card-sizes']">
+      <ng-container card-title>
+        Browse Card-Sizes
+      </ng-container>
+    </app-sidebar-card>
+  </ng-container>
+  <div main>
+    <p *ngIf="success">Logout successful.</p>
+    <p *ngIf="!success">Not logged in.</p>
+  </div>
+</app-sidebar-template>

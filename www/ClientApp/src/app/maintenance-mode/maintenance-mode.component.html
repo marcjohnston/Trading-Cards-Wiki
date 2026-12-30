@@ -1,0 +1,11 @@
+<div id="container">
+  <div id="text">
+    We’ll be back soon!<br />
+    Sorry for the inconvenience but we’re performing some maintenance at the moment.<br />
+    <ng-container *ngIf="siteStatus === 0">
+      Administrators can <a [routerLink]="['/login']">login here</a>.<br />
+    </ng-container>
+    <br />
+    — TradingCards.wiki
+  </div>
+</div>

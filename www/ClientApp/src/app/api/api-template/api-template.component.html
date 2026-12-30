@@ -1,0 +1,58 @@
+<app-sidebar-template>
+  <ng-container sidebar>
+    <app-api-header></app-api-header>
+  </ng-container>
+  <ng-container main>
+    <div id="title">
+      <ng-content select="[title]"></ng-content>
+    </div>
+    <div id="description">
+      <ng-content select="[description]"></ng-content>
+    </div>
+    <div id="url">
+      <ng-content select="[url]"></ng-content>
+    </div>
+    <div id="get">
+      <ng-content select="[get]"></ng-content>
+    </div>
+    <div id="get-description">
+      <ng-content select="[get-description]"></ng-content>
+    </div>
+    <div id="get-return-json">
+      <ng-content select="[get-return-json]"></ng-content>
+    </div>
+  </ng-container>
+  <div>
+    Status Codes:
+      200 - Ok
+      404 - Not Found
+  </div>
+  <div>
+    Anonymous: No
+  </div>
+  <div>
+    Rights Required: GetAccounts
+  </div>
+  <div>
+    Rights Required: GetAccounts
+  </div>
+  <div>
+    Site Status: 
+  </div>
+  <hr />
+  <div>
+    POST
+  </div>
+  <hr />
+  <div>
+    PUT
+  </div>
+  <hr />
+  <div>
+    DELETE
+  </div>
+  <hr />
+  <div>
+    PATCH
+  </div>
+</app-sidebar-template>

@@ -1,0 +1,21 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+  <div id="title-bar" cdkDrag cdkDragRootElement=".cdk-overlay-pane">
+    <img class="icon" src="/assets/material-icons/zoom_out_map-24px.svg" cdkDragHandle />
+    <span>
+      Add New Manufacturer
+    </span>
+    <span></span>
+  </div>
+  <div id="main-content">
+    <mat-form-field>
+      <input matInput
+             formControlName="name"
+             placeholder="Name" />
+    </mat-form-field>
+  </div>
+  <div id="buttons-bar">
+    <span></span>
+    <button mat-button type="submit" id="save-button">{{buttonName}}</button>
+    <button mat-button type="button" id="cancel-button" (click)="onCancelClick()">Cancel</button>
+  </div>
+</form>

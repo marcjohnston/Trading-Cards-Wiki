@@ -1,0 +1,14 @@
+<div id="container">
+  <div id="sidebar" [ngClass]="isSidebarOpen ? 'sidebar-open' : 'sidebar-closed'">
+    <div id="logo">
+      <img id="logo" src="/assets/logo.png" [routerLink]="['/']" />
+      <img id="sidebar-trigger" src="/assets/material-icons/arrow_left-24px.svg" (click)="toggleSidebar()" />
+    </div>
+    <ng-content select="[sidebar]"></ng-content>
+  </div>
+  <div id="main-content">
+    <app-header (toggleSidebarClick)="toggleSidebar()"></app-header>
+    <div id="content"><ng-content select="[main]"></ng-content></div>
+    <app-footer></app-footer>
+  </div>
+</div>

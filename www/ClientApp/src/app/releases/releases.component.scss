@@ -1,0 +1,13 @@
+table {
+  width: 100%;
+
+  & .mat-cell, & .mat-header-cell {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  & [mat-row]:hover {
+    background-color: yellow;
+    cursor: pointer;
+  }
+}

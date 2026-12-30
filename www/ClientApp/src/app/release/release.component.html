@@ -1,0 +1,261 @@
+<app-sidebar-template>
+  <ng-container sidebar>
+    <app-sidebar-card [routerLink]="['/releases']">
+      <ng-container card-title>
+        Browse Releases
+      </ng-container>
+    </app-sidebar-card>
+    <app-sidebar-card *ngIf="getRelease !== null">
+      <ng-container card-title>
+        <div class="release-card">
+          <div>
+            {{getRelease.year}}
+          </div>
+          <div>
+            Star Wars
+          </div>
+          <div>
+            {{getRelease.title}}
+          </div>
+        </div>
+      </ng-container>
+    </app-sidebar-card>
+    <ng-container *ngIf="isOwner">
+      <ng-container *ngIf="releaseFormGroup.disabled">
+        <app-sidebar-card (click)="onNewReleaseClick()">
+          <ng-container card-title>
+            add new release
+          </ng-container>
+        </app-sidebar-card>
+        <app-sidebar-card (click)="onNewClick()">
+          <ng-container card-title>
+            add card-set
+          </ng-container>
+        </app-sidebar-card>
+        <app-sidebar-card (click)="onDeleteClick()">
+          <ng-container card-title>
+            delete
+          </ng-container>
+        </app-sidebar-card>
+        <app-sidebar-card (click)="onEditClick()">
+          <ng-container card-title>
+            edit
+          </ng-container>
+        </app-sidebar-card>
+      </ng-container>
+      <ng-container *ngIf="releaseFormGroup.enabled">
+        <app-sidebar-card (click)="onAddManufacturerClick()">
+          <ng-container card-title>
+            <div>
+              add manufacturer
+            </div>
+          </ng-container>
+        </app-sidebar-card>
+        <app-sidebar-card (click)="onSaveClick()">
+          <ng-container card-title>
+            <div>
+              save
+            </div>
+          </ng-container>
+        </app-sidebar-card>
+        <app-sidebar-card (click)="onCancelClick()">
+          <ng-container card-title>
+            <div>
+              cancel
+            </div>
+          </ng-container>
+        </app-sidebar-card>
+      </ng-container>
+    </ng-container>
+  </ng-container>
+  <ng-container main>
+    <form [formGroup]="releaseFormGroup" *ngIf="releaseFormGroup !== null">
+      <mat-form-field id="title">
+        <input matInput
+               [formControl]="releaseFormGroup.controls.title"
+               placeholder="Title" />
+      </mat-form-field>
+      <mat-form-field id="manufacturer">
+        <mat-select [formControl]="releaseFormGroup.controls.manufacturerId" placeholder="Manufacturer" panelClass="mat-select-panel-class">
+          <ng-container *ngFor="let manufacturer of manufacturers">
+            <mat-option [value]="manufacturer.id">
+              {{manufacturer.name}}
+            </mat-option>
+          </ng-container>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field id="year">
+        <mat-select [formControl]="releaseFormGroup.controls.year" placeholder="Year" panelClass="mat-select-panel-class">
+          <ng-container *ngFor="let year of yearsService.items">
+            <mat-option [value]="year">
+              {{year}}
+            </mat-option>
+          </ng-container>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field id="month">
+        <mat-select [formControl]="releaseFormGroup.controls.month" placeholder="Month" panelClass="mat-select-panel-class">
+          <ng-container *ngFor="let month of monthsService.items">
+            <mat-option [value]="month.id">
+              {{month.name}}
+            </mat-option>
+          </ng-container>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field id="day">
+        <mat-select [formControl]="releaseFormGroup.controls.day" placeholder="Day" panelClass="mat-select-panel-class">
+          <ng-container *ngFor="let day of daysService.items">
+            <mat-option [value]="day">
+              {{day}}
+            </mat-option>
+          </ng-container>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field id="comments">
+        <textarea matInput
+                  rows="5"
+                  [formControl]="releaseFormGroup.controls.comments"
+                  placeholder="Comments"></textarea>
+      </mat-form-field>
+    </form>
+    <mat-tab-group *ngIf="releaseFormGroup !== null && !releaseFormGroup.enabled">
+      <mat-tab label="Card Sets">
+        <ng-container *ngIf="getRelease !== null">
+          <table mat-table [dataSource]="getRelease.cardSets" class="card-set-table">
+            <ng-container matColumnDef="image">
+              <th mat-header-cell *matHeaderCellDef></th>
+              <td mat-cell *matCellDef="let cardSet">
+                <ng-container *ngIf="cardSet.defaultImage !== null">
+                  <img src="/api/images/{{cardSet.defaultImage.imageId}}/formats/Poster" [width]="getDefaultImageWidth(cardSet)" [height]="getDefaultImageHeight(cardSet)" />
+                </ng-container>
+                <ng-container *ngIf="isMobile">
+                  <div>
+                    {{cardSet.title}} {{cardSet.numbering}} ({{cardSet.numberOfCards}} cards)
+                  </div>
+                </ng-container>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="title">
+              <th mat-header-cell *matHeaderCellDef>Title</th>
+              <td mat-cell *matCellDef="let cardSet">{{cardSet.title}}</td>
+            </ng-container>
+            <ng-container matColumnDef="numbering">
+              <th mat-header-cell *matHeaderCellDef>Numbering</th>
+              <td mat-cell *matCellDef="let cardSet">{{cardSet.numbering}}</td>
+            </ng-container>
+            <ng-container matColumnDef="size">
+              <th mat-header-cell *matHeaderCellDef>Size</th>
+              <td mat-cell *matCellDef="let cardSet">{{cardSet.cardSize === null ? '' : cardSet.cardSize.widthInInches + '"x' + cardSet.cardSize.heightInInches + '"'}}</td>
+            </ng-container>
+            <ng-container matColumnDef="numberOfCards">
+              <th mat-header-cell *matHeaderCellDef>#Cards</th>
+              <td mat-cell *matCellDef="let cardSet">{{cardSet.cards.length}} of {{cardSet.numberOfCards != null && cardSet.numberOfCards > 0 ? cardSet.numberOfCards : 'n/a'}}</td>
+            </ng-container>
+            <ng-container matColumnDef="imageCount">
+              <th mat-header-cell *matHeaderCellDef>#Images</th>
+              <td mat-cell *matCellDef="let cardSet">{{cardSet.imageCount}}</td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let cardSet; columns: displayedColumns;" (click)="onRowClick(cardSet.id)"></tr>
+          </table>
+        </ng-container>
+      </mat-tab>
+      <mat-tab label="Checklist">
+        <table class="check-list-table" cellpadding="1" cellspacing="1">
+          <ng-template *ngIf="checklists !== null" ngFor [ngForOf]="checklists" let-cardSetChecklist>
+            <thead>
+              <tr class="card-set-row">
+                <th class="checkbox"></th>
+                <th class="title"></th>
+                <th class="quantity">Qty</th>
+                <th class="grade">Grade</th>
+                <th class="cost">Cost (each)</th>
+                <th class="value">Value (each)</th>
+                <th class="total">Total Cost/Value</th>
+                <th class="buttons"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="card-set">
+                <td class="checkbox" colspan="2">
+                  <mat-checkbox [checked]="cardSetChecklist.defaultLot.quantity > 0" [disabled]="!canCreateMyChecklist" [title]="cardSetCheckboxTitle" (click)="onCardSetCheckboxClick(cardSetChecklist)"></mat-checkbox>
+                  <span class="title">{{cardSetChecklist.title}}</span>
+                </td>
+                <td class="quantity" title="{{defaultLotQuantityTitle}}">{{cardSetChecklist.defaultLot.quantity}}</td>
+                <td class="grade" [attr.contenteditable]="canCreateMyChecklist" [(appContentEditableModel)]="cardSetChecklist.defaultLot.grade" title="{{defaultLotGradeTitle}}" (blur)="onCardSetUpdate(cardSetChecklist, cardSetChecklist.defaultLot)"></td>
+                <td class="cost" [attr.contenteditable]="canCreateMyChecklist" [(appCurrencyContentEditableModel)]="cardSetChecklist.defaultLot.cost" title="{{defaultLotCostTitle}}" (blur)="onCardSetUpdate(cardSetChecklist, cardSetChecklist.defaultLot)"></td>
+                <td class="value" [attr.contenteditable]="canCreateMyChecklist" [(appCurrencyContentEditableModel)]="cardSetChecklist.defaultLot.askValue" title="{{defaultLotValueTitle}}" (blur)="onCardSetUpdate(cardSetChecklist, cardSetChecklist.defaultLot)"></td>
+                <td class="total" title="{{totalTitle}}">{{cardSetChecklist.defaultLot.totalValue}}</td>
+                <td class="buttons"><button title="{{addLotButtonTitle}}" [disabled]="!canCreateMyChecklist" (click)="onAddCardSetLot(cardSetChecklist)">+</button></td>
+              </tr>
+              <ng-template ngFor [ngForOf]="cardSetChecklist.additionalLots" let-cardLot>
+                <tr class="card-set-lot">
+                  <td></td>
+                  <td class="lot-name" [attr.contenteditable]="canCreateMyChecklist" [(appContentEditableModel)]="cardLot.lotName" title="{{lotNameTitle}}" (blur)="onCardSetUpdate(cardSetChecklist, cardLot)"></td>
+                  <td class="quantity" [attr.contenteditable]="canCreateMyChecklist" [(appIntegerContentEditableModel)]="cardLot.quantity" title="{{quantityTitle}}" (blur)="onCardSetUpdate(cardSetChecklist, cardLot)"></td>
+                  <td class="grade" [attr.contenteditable]="canCreateMyChecklist" [(appContentEditableModel)]="cardLot.grade" title="{{gradeTitle}}" (blur)="onCardSetUpdate(cardSetChecklist, cardLot)"></td>
+                  <td class="cost" [attr.contenteditable]="canCreateMyChecklist" [(appCurrencyContentEditableModel)]="cardLot.cost" title="{{costTitle}}" (blur)="onCardSetUpdate(cardSetChecklist, cardLot)"></td>
+                  <td class="value" [attr.contenteditable]="canCreateMyChecklist" [(appCurrencyContentEditableModel)]="cardLot.askValue" title="{{valueTitle}}" (blur)="onCardSetUpdate(cardSetChecklist, cardLot)"></td>
+                  <td class="total" title="{{totalTitle}}">{{cardLot.totalValue}}</td>
+                  <td class="buttons"><button title="{{deleteLotButtonTitle}}" [disabled]="!canCreateMyChecklist" (click)="onDeleteCardSetLot($event, cardSetChecklist, cardLot)">-</button></td>
+                </tr>
+              </ng-template>
+              <ng-template ngFor [ngForOf]="cardSetChecklist.cardChecklists" let-cardChecklist let-isEven="even">
+                <tr class="card" [ngClass]="{'even-row': isEven}">
+                  <td class="checkbox" colspan="2">
+                    <mat-checkbox [checked]="cardChecklist.defaultLot.quantity > 0" [disabled]="!canCreateMyChecklist" [title]="cardCheckboxTitle" (click)="onCardLotCheckboxClick(cardChecklist)"></mat-checkbox>
+                    <span class="title">{{cardChecklist.number}} {{cardChecklist.title}}</span>
+                  </td>
+                  <td class="quantity" title="{{defaultLotQuantityTitle}}">{{cardChecklist.defaultLot.quantity}}</td>
+                  <td class="grade" [attr.contenteditable]="canCreateMyChecklist" [(appContentEditableModel)]="cardChecklist.defaultLot.grade" title="{{defaultLotGradeTitle}}" (blur)="onLotUpdate(cardChecklist, cardChecklist.defaultLot)"></td>
+                  <td class="cost" [attr.contenteditable]="canCreateMyChecklist" [(appCurrencyContentEditableModel)]="cardChecklist.defaultLot.cost" title="{{defaultLotCostTitle}}" (blur)="onLotUpdate(cardChecklist, cardChecklist.defaultLot)"></td>
+                  <td class="value" [attr.contenteditable]="canCreateMyChecklist" [(appCurrencyContentEditableModel)]="cardChecklist.defaultLot.askValue" title="{{defaultLotValueTitle}}" (blur)="onLotUpdate(cardChecklist, cardChecklist.defaultLot)"></td>
+                  <td class="total" title="{{totalTitle}}">{{cardChecklist.defaultLot.totalValue}}</td>
+                  <td class="buttons"><button title="{{addLotButtonTitle}}" [disabled]="!canCreateMyChecklist" (click)="onAddLot($event, cardChecklist)">+</button></td>
+                </tr>
+                <ng-template ngFor [ngForOf]="cardChecklist.additionalLots" let-cardLot>
+                  <tr class="card-lot" [ngClass]="{'even-row': isEven}">
+                    <td></td>
+                    <td class="lot-name" [attr.contenteditable]="canCreateMyChecklist" [(appContentEditableModel)]="cardLot.lotName" title="{{lotNameTitle}}" (blur)="onLotUpdate(cardChecklist, cardLot)"></td>
+                    <td class="quantity" [attr.contenteditable]="canCreateMyChecklist" [(appIntegerContentEditableModel)]="cardLot.quantity" title="{{quantityTitle}}" (blur)="onLotUpdate(cardChecklist, cardLot)"></td>
+                    <td class="grade" [attr.contenteditable]="canCreateMyChecklist" [(appContentEditableModel)]="cardLot.grade" title="{{gradeTitle}}" (blur)="onLotUpdate(cardChecklist, cardLot)"></td>
+                    <td class="cost" [attr.contenteditable]="canCreateMyChecklist" [(appCurrencyContentEditableModel)]="cardLot.cost" title="{{costTitle}}" (blur)="onLotUpdate(cardChecklist, cardLot)"></td>
+                    <td class="value" [attr.contenteditable]="canCreateMyChecklist" [(appCurrencyContentEditableModel)]="cardLot.askValue" title="{{valueTitle}}" (blur)="onLotUpdate(cardChecklist, cardLot)"></td>
+                    <td class="total" title="{{totalTitle}}">{{cardLot.totalValue}}</td>
+                    <td class="buttons"><button title="{{deleteLotButtonTitle}}" [disabled]="!canCreateMyChecklist" (click)="onDeleteLot($event, cardChecklist, cardLot)">-</button></td>
+                  </tr>
+                </ng-template>
+                <ng-template ngFor [ngForOf]="cardChecklist.parallels" let-parallelCardChecklist>
+                  <tr class="card-parallel" [ngClass]="{'even-row': isEven}">
+                    <td class="checkbox" colspan="2">
+                      <mat-checkbox [checked]="parallelCardChecklist.defaultLot.quantity > 0" [disabled]="!canCreateMyChecklist" [title]="cardCheckboxTitle" (click)="onCardLotCheckboxClick(parallelCardChecklist)"></mat-checkbox>
+                      <span class="title">{{parallelCardChecklist.title}}</span>
+                    </td>
+                    <td class="quantity" title="{{defaultLotQuantityTitle}}">{{parallelCardChecklist.defaultLot.quantity}}</td>
+                    <td class="grade" [attr.contenteditable]="canCreateMyChecklist" [(appContentEditableModel)]="parallelCardChecklist.defaultLot.grade" title="{{defaultLotGradeTitle}}" (blur)="onLotUpdate(parallelCardChecklist, parallelCardChecklist)"></td>
+                    <td class="cost" [attr.contenteditable]="canCreateMyChecklist" [(appCurrencyContentEditableModel)]="parallelCardChecklist.defaultLot.cost" title="{{defaultLotCostTitle}}" (blur)="onLotUpdate(parallelCardChecklist, parallelCardChecklist)"></td>
+                    <td class="value" [attr.contenteditable]="canCreateMyChecklist" [(appCurrencyContentEditableModel)]="parallelCardChecklist.defaultLot.askValue" title="{{defaultLotValueTitle}}" (blur)="onLotUpdate(parallelCardChecklist, parallelCardChecklist)"></td>
+                    <td class="total" title="{{totalTitle}}" (blur)="onLotUpdate(parallelCardChecklist, parallelCardChecklist)">{{parallelCardChecklist.defaultLot.totalValue}}</td>
+                    <td class="buttons"><button title="{{addLotButtonTitle}}" [disabled]="!canCreateMyChecklist" (click)="onAddLot($event, parallelCardChecklist)">+</button></td>
+                  </tr>
+                  <ng-template ngFor [ngForOf]="parallelCardChecklist.additionalLots" let-parallelCardLot>
+                    <tr class="card-parallel-lot" [ngClass]="{'even-row': isEven}">
+                      <td></td>
+                      <td class="lot-name" [attr.contenteditable]="canCreateMyChecklist" [(appContentEditableModel)]="parallelCardLot.lotName" title="{{lotNameTitle}}" (blur)="onLotUpdate(parallelCardChecklist, parallelCardLot)"></td>
+                      <td class="quantity" [attr.contenteditable]="canCreateMyChecklist" [(appIntegerContentEditableModel)]="parallelCardLot.quantity" title="{{quantityTitle}}" (blur)="onLotUpdate(parallelCardChecklist, parallelCardLot)"></td>
+                      <td class="grade" [attr.contenteditable]="canCreateMyChecklist" [(appContentEditableModel)]="parallelCardLot.grade" title="{{gradeTitle}}" (blur)="onLotUpdate(parallelCardChecklist, parallelCardLot)"></td>
+                      <td class="cost" [attr.contenteditable]="canCreateMyChecklist" [(appCurrencyContentEditableModel)]="parallelCardLot.cost" title="{{costTitle}}" (blur)="onLotUpdate(parallelCardChecklist, parallelCardLot)"></td>
+                      <td class="value" [attr.contenteditable]="canCreateMyChecklist" [(appCurrencyContentEditableModel)]="parallelCardLot.askValue" title="{{valueTitle}}" (blur)="onLotUpdate(parallelCardChecklist, parallelCardLot)"></td>
+                      <td class="total" title="{{totalTitle}}" (blur)="onLotUpdate(parallelCardChecklist, parallelCardLot)">{{parallelCardLot.totalValue}}</td>
+                      <td class="buttons"><button title="{{deleteLotButtonTitle}}" [disabled]="!canCreateMyChecklist" (click)="onDeleteLot($event, parallelCardChecklist, parallelCardLot)">-</button></td>
+                    </tr>
+                  </ng-template>
+                </ng-template>
+              </ng-template>
+            </tbody>
+          </ng-template>
+        </table>
+      </mat-tab>
+    </mat-tab-group>
+  </ng-container>
+</app-sidebar-template>

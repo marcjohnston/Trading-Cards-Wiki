@@ -1,0 +1,47 @@
+#container {
+  display: flex; // The label text and the drop-down arrow need placement.
+
+  .hide {
+    display: none !important; // We need to override the default display.
+  }
+
+  & #trigger {
+    align-self: center; // Center the label text and the drop-down arrow vertically.
+  }
+
+  & .filtered {
+    width: 16px;
+    height: 16px;
+    padding: 4px; // We need to make up the space to match the unfiltered icon of 24px so that things do not move.
+  }
+
+  & .unfiltered {
+    width: 24px;
+    height: 24px;
+  }
+
+  & .buttons button + button {
+    margin-left: 1rem; // Add some space between the buttons.
+  }
+
+  & .buttons button {
+    margin-top: 0.5rem; // We need some space above and below the buttons.
+    margin-bottom: 0.5rem;
+  }
+
+  & span {
+    align-self: center; // Center the label text and the drop-down arrow vertically.
+  }
+
+  & #panel {
+    min-width: 100px;
+    border: 1px solid black; // The panel needs a border.
+    border-radius: 5px;
+    background: white; /// We need the panel to have a white background, not the default transparent.
+    position: absolute; // We need the panel to overlay the content at the position it was placed.
+    margin-top: 1.5rem; // We need the panel to move down past the line so that we can see the title and the trigger.
+    display: flex; // Display the checkbox controls using flex layout.
+    flex-direction: column; // We need the checkboxes to be columnar.
+    padding: 0 0.5rem; // Add some padding on the left and right, but none on the top and bottom.
+  }
+}

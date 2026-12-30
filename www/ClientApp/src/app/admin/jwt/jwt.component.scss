@@ -1,0 +1,28 @@
+#title {
+  font-size: 1.5rem;
+  font-family: Roboto;
+  height: 2rem;
+  padding: 0.5rem 0;
+}
+
+table {
+  width: 100%;
+
+  & .key-column {
+    overflow-wrap: break-word;
+  }
+
+  & .value-column {
+    overflow-wrap: anywhere;
+  }
+
+  & .mat-cell, & .mat-header-cell {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  & [mat-row]:hover {
+    background-color: yellow;
+    cursor: pointer;
+  }
+}

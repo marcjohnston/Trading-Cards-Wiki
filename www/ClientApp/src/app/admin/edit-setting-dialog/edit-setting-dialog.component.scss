@@ -1,0 +1,38 @@
+form {
+  height: 100%;
+}
+
+#dialog-div {
+  display: flex;
+  flex-direction: column; // Vertical alignment to place buttons at bottom.
+  height: 100%; // Needs to be the full height of the parent container.
+}
+
+#form-div {
+  display: flex;
+  flex-wrap: wrap;
+
+  & #data-type {
+    width: 250px
+  }
+
+  & #short-description {
+    width: 400px;
+  }
+
+  & #long-description {
+    width: 100%;
+  }
+
+  & mat-form-field {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+#buttons-div {
+  display: flex;
+  flex: 1 0 auto; // div needs to fill entire height.
+  align-self: flex-end; // Buttons aligned to the right.
+  align-items: flex-end; // Buttons aligned to the bottom.
+}

@@ -1,0 +1,68 @@
+<app-sidebar-template>
+  <ng-container sidebar>
+    <app-admin-header></app-admin-header>
+    <hr />
+    <app-sidebar-card (click)="onNewClick()">
+      <ng-container card-title>
+        new
+      </ng-container>
+    </app-sidebar-card>
+    <ng-container *ngIf="selectedRole !== null">
+      <app-sidebar-card (click)="onEditClick()">
+        <ng-container card-title>
+          edit
+        </ng-container>
+      </app-sidebar-card>
+      <app-sidebar-card (click)="onDeleteClick()">
+        <ng-container card-title>
+          delete
+        </ng-container>
+      </app-sidebar-card>
+      <app-sidebar-card (click)="onEditMembersClick()">
+        <ng-container card-title>
+          add/remove members
+        </ng-container>
+      </app-sidebar-card>
+      <app-sidebar-card (click)="onEditRightsClick()">
+        <ng-container card-title>
+          add/remove rights
+        </ng-container>
+      </app-sidebar-card>
+    </ng-container>
+  </ng-container>
+  <ng-container main>
+    <ng-template ngFor [ngForOf]="messages" let-message>
+      <div>{{message}}</div>
+    </ng-template>
+    <table mat-table [dataSource]="roles">
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>
+          Name
+        </th>
+        <td mat-cell *matCellDef="let role">{{role.name}}</td>
+      </ng-container>
+      <ng-container matColumnDef="emailAddresses">
+        <th mat-header-cell *matHeaderCellDef>
+          Members
+        </th>
+        <td mat-cell *matCellDef="let role">
+          <ng-template ngFor [ngForOf]="role.emailAddresses" let-emailAddress>
+            <div>{{emailAddress}}</div>
+          </ng-template>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="rights">
+        <th mat-header-cell *matHeaderCellDef>
+          Rights
+        </th>
+        <td mat-cell *matCellDef="let role">
+          <ng-template ngFor [ngForOf]="role.rights" let-right>
+            <div>{{right}}</div>
+          </ng-template>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let role; columns: displayedColumns" (click)="onRowClick(role)" [ngClass]="{'highlight': role === selectedRole}"></tr>
+    </table>
+  </ng-container>
+</app-sidebar-template>

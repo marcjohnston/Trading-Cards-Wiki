@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TradingCardsWiki.Api.Client\TradingCardsWiki.Api.Client.csproj" />
+    <ProjectReference Include="..\TradingCardsWiki.Api.Models\TradingCardsWiki.Api.Models.csproj" />
+  </ItemGroup>
+
+</Project>

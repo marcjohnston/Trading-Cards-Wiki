@@ -1,0 +1,27 @@
+#search-container {
+  display: flex;
+
+  & input {
+    flex-grow: 1;
+    border: 0;
+    height: 2rem;
+  }
+}
+
+table {
+  width: 100%;
+
+  & .mat-cell, & .mat-header-cell {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .highlight {
+    background-color: yellow;
+  }
+
+  & [mat-row]:hover {
+    background-color: yellow;
+    cursor: pointer;
+  }
+}
